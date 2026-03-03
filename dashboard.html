@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamChase | Premium Fintech Dashboard</title>
+    
+    <!-- Fonts: 'Outfit' for a modern, tech-forward look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons: Lucide (Clean SVG icons) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --bg-card: #121212;
+            --primary-neon: #00ffa3;
+            --primary-dim: #00ffa333;
+            --gold: #ffd700;
+            --gold-dim: #ffd70033;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-bg: rgba(20, 20, 20, 0.6);
+            --blur: 12px;
+            --nav-height: 80px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            padding-bottom: calc(var(--nav-height) + 20px); /* Space for bottom nav */
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 255, 163, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 215, 0, 0.05) 0%, transparent 40%);
+        }
+
+        /* --- Animations --- */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        /* --- Layout Container --- */
+        .app-container {
+            max-width: 600px; /* Mobile App feel on Desktop */
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* --- Header --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, var(--primary-neon) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-icon {
+            font-size: 1.4rem;
+            filter: drop-shadow(0 0 8px var(--primary-neon));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .profile-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #222, #111);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            color: var(--gold);
+        }
+
+        .profile-btn:hover {
+            border-color: var(--primary-neon);
+            box-shadow: 0 0 15px var(--primary-dim);
+            transform: scale(1.05);
+        }
+
+        /* --- Balance Section --- */
+        .balance-section {
+            padding: 10px 24px 20px;
+        }
+
+        .balance-card {
+            background: linear-gradient(160deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            backdrop-filter: blur(var(--blur));
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+            text-decoration: none;
+            display: block;
+            color: inherit;
+        }
+
+        .balance-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary-neon), transparent);
+            opacity: 0.5;
+        }
+
+        .balance-card:active {
+            transform: scale(0.98);
+        }
+
+        .balance-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .main-balance {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            text-shadow: 0 0 20px var(--primary-dim);
+        }
+
+        .currency {
+            color: var(--primary-neon);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .stat-item h4 {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            font-weight: 400;
+        }
+
+        .stat-item p {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        /* --- Investment Section --- */
+        .invest-section {
+            padding: 10px 24px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .section-title i {
+            color: var(--gold);
+        }
+
+        /* Grid for cards */
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* Mobile: 1 col */
+            gap: 20px;
+        }
+
+        @media (min-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr 1fr; /* Tablet/Desktop: 2 cols */
+            }
+        }
+
+        /* --- Product Card Design --- */
+        .product-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .product-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px -10px rgba(255, 215, 0, 0.15);
+        }
+
+        .card-image-wrapper {
+            height: 140px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .card-image-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            color: var(--gold);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            border: 1px solid var(--gold-dim);
+        }
+
+        .card-content {
+            padding: 16px;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .product-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+
+        .detail-value {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .detail-value.highlight {
+            color: var(--primary-neon);
+        }
+
+        .detail-value.gold {
+            color: var(--gold);
+        }
+
+        .invest-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, var(--gold) 0%, #ffeaa7 100%);
+            color: #000;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .invest-btn:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+        }
+
+        /* --- Bottom Navigation --- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 550px;
+            height: 70px;
+            background: rgba(15, 15, 15, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+            position: relative;
+            width: 60px;
+        }
+
+        .nav-item svg {
+            width: 24px;
+            height: 24px;
+            margin-bottom: 4px;
+            transition: all 0.3s;
+        }
+
+        .nav-item span {
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .nav-item.active {
+            color: var(--primary-neon);
+        }
+
+        .nav-item.active svg {
+            filter: drop-shadow(0 0 5px var(--primary-neon));
+            transform: translateY(-2px);
+        }
+
+        /* Active dot indicator */
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            width: 4px;
+            height: 4px;
+            background: var(--primary-neon);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--primary-neon);
+        }
+
+        /* --- Responsive Tweaks --- */
+        @media (max-width: 380px) {
+            .main-balance { font-size: 1.8rem; }
+            .card-content { padding: 12px; }
+            .detail-value { font-size: 0.8rem; }
+        }
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header>
+            <div class="brand">
+                <span class="brand-icon">🌿</span>
+                <h1>DreamChase</h1>
+            </div>
+            <a href="profile.html" class="profile-btn" id="profile-link">
+                <i data-lucide="user" size="20"></i>
+            </a>
+        </header>
+
+        <!-- Balance Section -->
+        <section class="balance-section">
+            <a href="#wallet-page" class="balance-card">
+                <div class="balance-label">
+                    <i data-lucide="wallet" size="14"></i> Total Balance
+                </div>
+                <div class="main-balance" id="walletBalance">
+                    <span class="currency">₦</span>0.00
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h4>Active Investment</h4>
+                        <p>0 Plans</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>Daily Profits</h4>
+                        <p class="currency" id="dailyProfits">₦0.00</p>
+                    </div>
+                </div>
+            </a>
+        </section>
+
+        <!-- Investment Products Section -->
+        <section class="invest-section">
+            <div class="section-header">
+                <div class="section-title">
+                    <i data-lucide="sprout" size="18"></i> Farm Investments
+                </div>
+            </div>
+
+            <div class="products-grid">
+                
+                <!-- Card 1: Cassava -->
+                <div class="product-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-badge">HOT</span>
+                        <!-- Using Unsplash Placeholder for agriculture -->
+                        <img src="image/cassava.jpg" alt="Cassava Farm">
+
+                    </div>
+                    <div class="card-content">
+                        <h3 class="product-title">Cassava Farm</h3>
+                        <div class="product-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Price</span>
+                                <span class="detail-value gold">₦5,000</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Daily</span>
+                                <span class="detail-value highlight">₦666</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Duration</span>
+                                <span class="detail-value">15 Days</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Total Return</span>
+                                <span class="detail-value highlight">₦10,000</span>
+                            </div>
+                        </div>
+                        <button class="invest-btn" onclick="location.href='cassava.html'">
+                            Invest Now <i data-lucide="arrow-right" size="16"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2: Rice -->
+                <div class="product-card">
+                    <div class="card-image-wrapper">
+                        <img src="image/rice.jpg" alt="Rice Farm">
+
+
+                    </div>
+                    <div class="card-content">
+                        <h3 class="product-title">Rice Plantation</h3>
+                        <div class="product-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Price</span>
+                                <span class="detail-value gold">₦20,000</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Daily</span>
+                                <span class="detail-value highlight">₦3,000</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Duration</span>
+                                <span class="detail-value">15 Days</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Total Return</span>
+                                <span class="detail-value highlight">₦45,000</span>
+                            </div>
+                        </div>
+                        <button class="invest-btn" onclick="location.href='rice.html'">
+                            Invest Now <i data-lucide="arrow-right" size="16"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3: Cocoa -->
+                <div class="product-card">
+                    <div class="card-image-wrapper">
+                        <img src="image/cocoa.jpg" alt="Cocoa Farm">
+
+                    </div>
+                    <div class="card-content">
+                        <h3 class="product-title">Cocoa Harvest</h3>
+                        <div class="product-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Price</span>
+                                <span class="detail-value gold">₦30,000</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Daily</span>
+                                <span class="detail-value highlight">₦4,000</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Duration</span>
+                                <span class="detail-value">15 Days</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Total Return</span>
+                                <span class="detail-value highlight">₦60,000</span>
+                            </div>
+                        </div>
+                        <button class="invest-btn" onclick="location.href='cocoa.html'">
+                            Invest Now <i data-lucide="arrow-right" size="16"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 4: Palm Oil -->
+                <div class="product-card">
+                    <div class="card-image-wrapper">
+                        <span class="card-badge" style="border-color: var(--primary-neon); color: var(--primary-neon);">PREMIUM</span>
+                    <img src="image/palm oil.jpg" alt="Palm Oil Farm">
+
+    
+                    </div>
+                    <div class="card-content">
+                        <h3 class="product-title">Palm Oil Reserve</h3>
+                        <div class="product-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Price</span>
+                                <span class="detail-value gold">₦50,000</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Daily</span>
+                                <span class="detail-value highlight">₦10,000</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Duration</span>
+                                <span class="detail-value">15 Days</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Total Return</span>
+                                <span class="detail-value highlight">₦150,000</span>
+                            </div>
+                        </div>
+                        <button class="invest-btn" onclick="location.href='palmoil.html'">
+                            Invest Now <i data-lucide="arrow-right" size="16"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="dashboard.html" class="nav-item active" onclick="setActive(this)">
+                <i data-lucide="layout-grid"></i>
+                <span>Home</span>
+            </a>
+            <a href="wallet.html" class="nav-item" onclick="setActive(this)">
+                <i data-lucide="wallet"></i>
+                <span>Wallet</span>
+            </a>
+            <a href="earn.html" class="nav-item" onclick="setActive(this)">
+                <i data-lucide="coins"></i>
+                <span>Earn</span>
+            </a>
+            <a href="referral.html" class="nav-item" onclick="setActive(this)">
+                <i data-lucide="users"></i>
+                <span>Refer</span>
+            </a>
+        </nav>
+
+    </div>
+
+    <script>
+        // 1. Keep your Lucide and UI animations here
+        lucide.createIcons();
+
+        function setActive(element) {
+            const items = document.querySelectorAll('.nav-item');
+            items.forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // 2. We removed the LocalStorage logic because Supabase handles the profile now!
+    </script>
+
+    <script src="js/supabase-config.js"></script>
+    
+    <script>
+        async function protect() {
+            const { data: { session } } = await window.supabaseClient.auth.getSession();
+            if (!session) window.location.href = 'login.html';
+        }
+        protect();
+    </script>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

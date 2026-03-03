@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamChase | Earn Center</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        dreamBlack: '#0a0a0a',
+                        dreamDark: '#121212',
+                        neonGreen: '#39ff14',
+                        neonGreenDim: 'rgba(57, 255, 20, 0.1)',
+                        dreamGold: '#FFD700',
+                        dreamGoldDark: '#B8860B',
+                    },
+                    animation: {
+                        'spin-slow': 'spin 8s linear infinite',
+                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        glow: {
+                            'from': { boxShadow: '0 0 5px #39ff14, 0 0 10px #39ff14' },
+                            'to': { boxShadow: '0 0 10px #39ff14, 0 0 20px #39ff14' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(57, 255, 20, 0.3);
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.15), inset 0 0 10px rgba(57, 255, 20, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(57, 255, 20, 0.6);
+            box-shadow: 0 0 25px rgba(57, 255, 20, 0.3), inset 0 0 20px rgba(57, 255, 20, 0.1);
+        }
+
+        .glass-header {
+            background: rgba(5, 5, 5, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Gold Gradient Button */
+        .btn-gold {
+            background: linear-gradient(135deg, #B8860B 0%, #FFD700 50%, #B8860B 100%);
+            background-size: 200% auto;
+            color: #000;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+        .btn-gold:hover {
+            background-position: right center;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.6);
+            transform: scale(1.02);
+        }
+
+        /* Neon Text */
+        .text-neon {
+            color: #39ff14;
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+        }
+
+        /* Scrollbar hiding */
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Wheel Styles */
+        .wheel-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+            border-radius: 50%;
+            border: 4px solid #FFD700;
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.2);
+            overflow: hidden;
+            transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+        }
+
+        .wheel-segment {
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            background: conic-gradient(from 0deg, #1a1a1a 0deg, #2a2a2a 45deg);
+            transform-origin: 100% 100%;
+            clip-path: polygon(0 0, 100% 0, 100% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Custom Wheel Gradient Generation via CSS */
+        .wheel {
+            width: 100%;
+            height: 100%;
+            background: conic-gradient(
+                #111 0deg 45deg,
+                #222 45deg 90deg,
+                #111 90deg 135deg,
+                #222 135deg 180deg,
+                #111 180deg 225deg,
+                #222 225deg 270deg,
+                #111 270deg 315deg,
+                #222 315deg 360deg
+            );
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        .wheel-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #FFD700, #B8860B);
+            border-radius: 50%;
+            z-index: 10;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0; 
+            height: 0; 
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 30px solid #39ff14;
+            z-index: 20;
+            filter: drop-shadow(0 0 5px #39ff14);
+        }
+
+        /* Particle Canvas */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .prize-text {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform-origin: 0 0;
+            font-size: 14px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 1px 2px black;
+        }
+
+        /* --- Floating Glass Bottom Nav (copied from dashboard) --- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 550px;
+            height: 70px;
+            background: rgba(15, 15, 15, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+            position: relative;
+            width: 60px;
+        }
+
+        .nav-item svg {
+            width: 24px;
+            height: 24px;
+            margin-bottom: 4px;
+            transition: all 0.3s;
+        }
+
+        .nav-item span {
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .nav-item.active {
+            color: var(--primary-neon);
+        }
+
+        .nav-item.active svg {
+            filter: drop-shadow(0 0 5px var(--primary-neon));
+            transform: translateY(-2px);
+        }
+
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            width: 4px;
+            height: 4px;
+            background: var(--primary-neon);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--primary-neon);
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="antialiased min-h-screen pb-24 relative">
+
+    <!-- Particle Background -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- 1️⃣ TOP HEADER (Profile) -->
+    <nav class="fixed top-0 w-full z-50 glass-header px-4 py-3 flex justify-between items-center max-w-md left-0 right-0 mx-auto md:max-w-full md:px-8">
+        <div class="flex items-center gap-2">
+            <i class="fas fa-leaf text-neonGreen text-xl animate-pulse drop-shadow-[0_0_8px_rgba(57,255,20,0.8)]"></i>
+            <span class="font-extrabold text-2xl tracking-wider italic text-transparent bg-clip-text bg-gradient-to-r from-[#39ff14] via-[#ccffcc] to-[#39ff14] drop-shadow-[0_0_15px_rgba(57,255,20,0.6)] animate-[pulse_3s_ease-in-out_infinite]">
+                DreamChase
+            </span>
+        </div>
+        <a href="profile.html" class="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-dreamGold hover:border-neonGreen hover:shadow-[0_0_15px_rgba(57,255,20,0.3)] hover:scale-105 transition-all" id="earn-profile-link">
+            <i data-lucide="user" size="20"></i>
+        </a>
+    </nav>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-md mx-auto pt-20 px-4 space-y-6">
+
+        <!-- 1️⃣ Header Section -->
+        <div class="text-center space-y-1">
+            <h1 class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white via-gray-200 to-gray-400">
+                Earn Center
+            </h1>
+            <p class="text-sm text-gray-400">
+                Complete tasks, stay active & boost rewards
+            </p>
+            <div class="h-1 w-20 bg-neonGreen mx-auto rounded-full shadow-[0_0_10px_#39ff14] mt-2"></div>
+        </div>
+
+        <!-- 2️⃣ Earn Wallet Section -->
+        <div class="glass-panel rounded-2xl p-5 relative overflow-hidden group">
+            <div class="absolute -right-10 -top-10 w-32 h-32 bg-neonGreen/10 rounded-full blur-2xl group-hover:bg-neonGreen/20 transition duration-700"></div>
+            
+            <div class="relative z-10">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <p class="text-gray-400 text-xs uppercase tracking-wider">Earn Wallet Balance</p>
+    <script>
+        // Bottom nav active handler (matches dashboard behavior)
+        function setActive(element) {
+            const items = document.querySelectorAll('.nav-item');
+            items.forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+        }
+    </script>
+                        <h2 class="text-3xl font-bold text-white mt-1 flex items-baseline gap-1">
+                            <span class="text-dreamGold">₦</span>
+                            <span id="earnWalletBalance">0.00</span>
+                        </h2>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-gray-500 text-[10px] uppercase">Total Earned</p>
+                        <p class="text-neonGreen text-sm font-semibold">+₦<span id="totalEarned">0.00</span></p>
+                    </div>
+                </div>
+                <script>
+                    // Load saved avatar into the earn page header
+                    document.addEventListener('DOMContentLoaded', () => {
+                        try {
+                            const user = JSON.parse(localStorage.getItem('novaUserProfile'));
+                            if (user && user.avatar) {
+                                const el = document.getElementById('earn-profile-link');
+                                if (el) el.innerHTML = `<span style="font-size:1.2rem; display:inline-block; width:100%; text-align:center">${user.avatar}</span>`;
+                            }
+                        } catch (e) { console.warn('Earn avatar load failed', e); }
+                    });
+                </script>
+
+                <div class="flex justify-between items-center bg-black/30 rounded-lg p-2 px-3 mb-4 border border-white/5">
+                    <span class="text-xs text-gray-400">Spendable:</span>
+                    <span class="text-sm font-bold text-white">₦<span id="spendableBalance">0.00</span></span>
+                </div>
+
+                <button id="useToInvestBtn" class="btn-gold w-full py-3 rounded-xl flex items-center justify-center gap-2 text-sm uppercase tracking-wide">
+                    <i class="fas fa-rocket"></i> Use To Invest
+                </button>
+                
+                <p class="text-[10px] text-center text-gray-500 mt-2">
+                    <i class="fas fa-info-circle mr-1"></i> Rewards can only be invested. Not withdrawable.
+                </p>
+            </div>
+        </div>
+
+        <!-- 3️⃣ SPIN & EARN SECTION -->
+        <div class="glass-panel rounded-2xl p-6 text-center relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-neonGreen to-transparent opacity-50"></div>
+            
+            <h3 class="text-xl font-bold mb-1 text-neonGreen drop-shadow-md">Daily Agro Spin</h3>
+            <p class="text-xs text-gray-400 mb-6">Spin to win seeds & cash bonuses!</p>
+
+            <!-- Rules Box -->
+            <div class="bg-neonGreen/5 border border-neonGreen/20 rounded-lg p-2 mb-6 inline-block">
+                <ul class="text-[10px] text-left space-y-1 text-gray-300">
+                    <li class="flex items-center gap-1"><i class="fas fa-check text-neonGreen text-[8px]"></i> 1 Spin Per Day</li>
+                    <li class="flex items-center gap-1"><i class="fas fa-check text-neonGreen text-[8px]"></i> Requires Deposit or 1 Invite</li>
+                </ul>
+            </div>
+
+            <!-- The Wheel -->
+            <div class="relative mb-6">
+                <div class="wheel-pointer"></div>
+                <div class="wheel-container">
+                    <div id="spinWheel" class="wheel">
+                        <!-- Dynamic content filled by JS or CSS gradients + absolute text -->
+                        <!-- Visual representation of segments using text positioning -->
+                        <!-- 0 deg -->
+                        <div class="prize-text" style="transform: rotate(22.5deg) translate(100px) rotate(-22.5deg);">₦10</div>
+                        <!-- 45 deg -->
+                        <div class="prize-text" style="transform: rotate(67.5deg) translate(100px) rotate(-67.5deg);">₦20</div>
+                        <!-- 90 deg -->
+                        <div class="prize-text" style="transform: rotate(112.5deg) translate(100px) rotate(-112.5deg);">₦30</div>
+                        <!-- 135 deg -->
+                        <div class="prize-text" style="transform: rotate(157.5deg) translate(100px) rotate(-157.5deg);">₦50</div>
+                        <!-- 180 deg -->
+                        <div class="prize-text" style="transform: rotate(202.5deg) translate(100px) rotate(-202.5deg);">₦70</div>
+                        <!-- 225 deg -->
+                        <div class="prize-text" style="transform: rotate(247.5deg) translate(100px) rotate(-247.5deg);">₦100</div>
+                        <!-- 270 deg -->
+                        <div class="prize-text" style="transform: rotate(292.5deg) translate(100px) rotate(-292.5deg);">₦150</div>
+                        <!-- 315 deg -->
+                        <div class="prize-text" style="transform: rotate(337.5deg) translate(100px) rotate(-337.5deg);">₦200</div>
+                    </div>
+                    <div class="wheel-center">
+                        <i class="fas fa-leaf text-black text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tiers -->
+            <div class="grid grid-cols-4 gap-2 mb-6 text-[10px]">
+                <div class="p-1 rounded bg-orange-900/40 border border-orange-700 text-orange-200">Bronze<br>₦10-20</div>
+                <div class="p-1 rounded bg-gray-700/40 border border-gray-500 text-gray-200">Silver<br>₦30-50</div>
+                <div class="p-1 rounded bg-yellow-900/40 border border-yellow-600 text-yellow-200">Gold<br>₦70-100</div>
+                <div class="p-1 rounded bg-cyan-900/40 border border-cyan-500 text-cyan-200">Diamond<br>₦150+</div>
+            </div>
+
+            <button id="spinButton" class="w-full btn-gold py-3 rounded-xl font-bold uppercase tracking-widest shadow-[0_0_20px_rgba(255,215,0,0.4)] relative overflow-hidden">
+                <span class="relative z-10">SPIN NOW</span>
+                <div class="absolute top-0 left-0 w-full h-full bg-white/20 -skew-x-12 translate-x-[-150%] animate-[shimmer_2s_infinite]"></div>
+            </button>
+            <div id="spinResult" class="hidden mt-4 text-neonGreen font-bold animate-bounce"></div>
+        </div>
+
+        <!-- 4️⃣ TASKS & MISSIONS SECTION -->
+        <div>
+            <h3 class="text-lg font-bold mb-3 flex items-center gap-2">
+                <i class="fas fa-tasks text-dreamGold"></i> Missions
+            </h3>
+            
+            <div class="space-y-3">
+                
+                <!-- Daily Task -->
+                <div class="taskCard glass-panel rounded-xl p-4 flex justify-between items-center border-l-4 border-l-neonGreen">
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start">
+                            <h4 class="font-semibold text-sm">Daily Login</h4>
+                            <span class="text-xs bg-neonGreen/10 text-neonGreen px-2 py-0.5 rounded border border-neonGreen/20">+₦10</span>
+                        </div>
+                        <p class="text-[10px] text-gray-400 mt-1">Log in to your dashboard daily.</p>
+                        <div class="w-full bg-gray-800 h-1 mt-2 rounded-full overflow-hidden">
+                            <div class="bg-neonGreen h-full w-full shadow-[0_0_5px_#39ff14]"></div>
+                        </div>
+                    </div>
+                    <button class="claimTaskBtn ml-3 px-4 py-2 bg-gray-800 text-gray-500 text-xs rounded-lg border border-gray-700 cursor-not-allowed" disabled>Claimed</button>
+                </div>
+
+                <!-- Engagement Task -->
+                <div class="taskCard glass-panel rounded-xl p-4 flex justify-between items-center border-l-4 border-l-purple-500">
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start">
+                            <h4 class="font-semibold text-sm">Join Telegram</h4>
+                            <span class="text-xs bg-purple-500/10 text-purple-400 px-2 py-0.5 rounded border border-purple-500/20">+₦50</span>
+                        </div>
+                        <p class="text-[10px] text-gray-400 mt-1">Join our official community channel.</p>
+                    </div>
+                    <button class="claimTaskBtn ml-3 px-4 py-2 btn-gold text-xs rounded-lg shadow-lg hover:scale-105 transition">Claim</button>
+                </div>
+
+                <!-- Referral Boost -->
+                <div class="taskCard glass-panel rounded-xl p-4 flex justify-between items-center border-l-4 border-l-blue-500">
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start">
+                            <h4 class="font-semibold text-sm">Invite 5 Friends</h4>
+                            <span class="text-xs bg-blue-500/10 text-blue-400 px-2 py-0.5 rounded border border-blue-500/20">+₦500</span>
+                        </div>
+                        <p class="text-[10px] text-gray-400 mt-1">Get bonus for growing the team.</p>
+                        <div class="flex items-center gap-2 mt-2">
+                            <div class="w-full bg-gray-800 h-1 rounded-full overflow-hidden">
+                                <div class="bg-blue-500 h-full w-3/5"></div>
+                            </div>
+                            <span class="text-[10px] text-gray-400">3/5</span>
+                        </div>
+                    </div>
+                    <button class="claimTaskBtn ml-3 px-4 py-2 bg-gray-700 text-white text-xs rounded-lg border border-gray-600 hover:bg-gray-600">Pending</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5️⃣ RECENT EARNINGS ACTIVITY FEED -->
+        <div>
+            <h3 class="text-lg font-bold mb-3 flex items-center gap-2">
+                <i class="fas fa-history text-gray-400"></i> Activity
+            </h3>
+            <div id="earnActivityFeed" class="glass-panel rounded-xl p-4 space-y-3 max-h-48 overflow-y-auto hide-scroll">
+                <!-- Activity Item -->
+                <div class="flex items-center justify-between border-b border-white/5 pb-2 last:border-0 last:pb-0">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-neonGreen/10 flex items-center justify-center text-neonGreen">
+                            <i class="fas fa-dharmachakra"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-gray-200">Lucky Spin Win</p>
+                            <p class="text-[10px] text-gray-500">Today, 09:41 AM</p>
+                        </div>
+                    </div>
+                    <span class="text-neonGreen text-xs font-bold">+₦20</span>
+                </div>
+                <!-- Activity Item -->
+                <div class="flex items-center justify-between border-b border-white/5 pb-2 last:border-0 last:pb-0">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-purple-500/10 flex items-center justify-center text-purple-400">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-gray-200">Daily Streak</p>
+                            <p class="text-[10px] text-gray-500">Yesterday, 10:00 PM</p>
+                        </div>
+                    </div>
+                    <span class="text-neonGreen text-xs font-bold">+₦10</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6️⃣ JOIN COMMUNITY SECTION -->
+        <div class="glass-panel rounded-xl p-5 text-center">
+            <h3 class="text-white font-bold mb-4">Join DreamChase Community</h3>
+            <div class="flex justify-center gap-4">
+                <a href="#" class="w-12 h-12 rounded-full bg-[#25D366] text-white flex items-center justify-center text-xl hover:scale-110 transition shadow-[0_0_15px_#25D366] hover:rotate-12">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full bg-[#0088cc] text-white flex items-center justify-center text-xl hover:scale-110 transition shadow-[0_0_15px_#0088cc] hover:-rotate-12">
+                    <i class="fab fa-telegram-plane"></i>
+                </a>
+                <a href="#" class="w-12 h-12 rounded-full bg-[#1877F2] text-white flex items-center justify-center text-xl hover:scale-110 transition shadow-[0_0_15px_#1877F2] hover:rotate-12">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- 🛡 ANTI-ABUSE NOTICE PANEL -->
+        <div class="p-4 border border-red-900/30 bg-red-900/10 rounded-lg mb-8">
+            <div class="flex items-start gap-2">
+                <i class="fas fa-shield-alt text-red-400 mt-1"></i>
+                <div>
+                    <h4 class="text-xs font-bold text-red-400 uppercase">Fair Play Policy</h4>
+                    <p class="text-[10px] text-gray-400 mt-1 leading-relaxed">
+                        Multiple accounts are automatically detected and banned. Spins are verified on the blockchain. 
+                        Only accounts with valid activity can claim rewards.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item" onclick="setActive(this)">
+            <i data-lucide="layout-grid"></i>
+            <span>Home</span>
+        </a>
+        <a href="wallet.html" class="nav-item" onclick="setActive(this)">
+            <i data-lucide="wallet"></i>
+            <span>Wallet</span>
+        </a>
+        <a href="earn.html" class="nav-item active" onclick="setActive(this)">
+            <i data-lucide="coins"></i>
+            <span>Earn</span>
+        </a>
+        <a href="referral.html" class="nav-item" onclick="setActive(this)">
+            <i data-lucide="users"></i>
+            <span>Refer</span>
+        </a>
+    </nav>
+
+    <!-- Confetti Canvas (Hidden by default) -->
+    <canvas id="confetti" class="fixed top-0 left-0 w-full h-full pointer-events-none z-[60] hidden"></canvas>
+
+    <script src="js/supabase-config.js"></script>
+    <script src="js/earn.js"></script>
+    <script>
+        /*
+         * 1. PARTICLE BACKGROUND LOGIC
+         * Creates a subtle "Dream" particle effect
+         */
+        lucide.createIcons();
+        
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2;
+                this.speedX = (Math.random() - 0.5) * 0.2;
+                this.speedY = (Math.random() - 0.5) * 0.2;
+                this.opacity = Math.random() * 0.5;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.size > 0.1) this.size -= 0.005; 
+                if (this.size <= 0.1) {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2;
+                }
+            }
+            draw() {
+                ctx.fillStyle = `rgba(57, 255, 20, ${this.opacity})`; // Neon Green Particles
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            for (let i = 0; i < 50; i++) particles.push(new Particle());
+        }
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        initParticles();
+        animateParticles();
+
+        /*
+         * 2. SPIN WHEEL LOGIC
+         */
+        const spinButton = document.getElementById('spinButton');
+        const wheel = document.getElementById('spinWheel');
+        const resultDisplay = document.getElementById('spinResult');
+        const balanceEl = document.getElementById('earnWalletBalance');
+        const totalEl = document.getElementById('totalEarned');
+        const spendableEl = document.getElementById('spendableBalance');
+        const activityFeed = document.getElementById('earnActivityFeed');
+        
+        // Prize array - 8 segments at 45 degrees each
+        const prizes = [10, 20, 30, 50, 70, 100, 150, 200];
+        
+        // Use a flag to prevent multiple spins
+        let isSpinning = false;
+        let currentBalance = 0.00;
+
+        spinButton.addEventListener('click', () => {
+            if (isSpinning) return;
+            
+            // Check Logic (Mock: Assume user has permissions)
+            isSpinning = true;
+            resultDisplay.classList.add('hidden');
+            resultDisplay.innerHTML = '';
+            
+            // Generate a random segment (0-7) that the pointer will land on
+            const winningSegment = Math.floor(Math.random() * 8);
+            
+            // Calculate the center degree of the winning segment
+            // Each segment is 45 degrees, centers are at 22.5, 67.5, 112.5, etc.
+            const segmentCenter = winningSegment * 45 + 22.5;
+            
+            // Add full rotations (minimum 3) plus the segment center
+            // To make it spin multiple times before landing
+            const fullRotations = 3;
+            const randomRotation = fullRotations * 360 + segmentCenter;
+            
+            // Apply CSS transition - FASTER SPIN (2 seconds instead of 4)
+            wheel.style.transition = 'transform 2s cubic-bezier(0.17, 0.67, 0.12, 0.99)';
+            wheel.style.transform = `rotate(${randomRotation}deg)`;
+            
+            // Add Glow effect to wheel container while spinning
+            document.querySelector('.wheel-container').classList.add('shadow-[0_0_40px_#39ff14]');
+
+            setTimeout(() => {
+                isSpinning = false;
+                document.querySelector('.wheel-container').classList.remove('shadow-[0_0_40px_#39ff14]');
+                
+                // Get the winning prize from the calculated segment
+                const winAmount = prizes[winningSegment];
+                
+                // Show Result
+                resultDisplay.classList.remove('hidden');
+                resultDisplay.innerHTML = `🎉 YOU WON ₦${winAmount}!`;
+                
+                // Update Balances
+                updateBalance(winAmount);
+                
+                // Add to Activity Feed
+                addToFeed(winAmount);
+
+                // Trigger Confetti
+                startConfetti();
+
+            }, 2000); // Match CSS transition duration (2 seconds)
+        });
+
+        function updateBalance(amount) {
+            // Number animation
+            const start = currentBalance;
+            const end = currentBalance + amount;
+            const duration = 1000;
+            const startTime = performance.now();
+
+            function animate(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                // Ease out quart
+                const ease = 1 - Math.pow(1 - progress, 4);
+                
+                const val = start + (amount * ease);
+                
+                balanceEl.innerText = val.toFixed(2);
+                totalEl.innerText = val.toFixed(2);
+                spendableEl.innerText = val.toFixed(2);
+
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    currentBalance = end;
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        function addToFeed(amount) {
+            const date = new Date();
+            const timeStr = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            const itemHTML = `
+                <div class="flex items-center justify-between border-b border-white/5 pb-2 animate-[pulse_0.5s_ease-in-out]">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-neonGreen/10 flex items-center justify-center text-neonGreen">
+                            <i class="fas fa-dharmachakra"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-gray-200">Lucky Spin Win</p>
+                            <p class="text-[10px] text-gray-500">Today, ${timeStr}</p>
+                        </div>
+                    </div>
+                    <span class="text-neonGreen text-xs font-bold">+₦${amount}</span>
+                </div>
+            `;
+            
+            activityFeed.insertAdjacentHTML('afterbegin', itemHTML);
+        }
+
+        /*
+         * 3. CONFETTI LOGIC
+         * Simple canvas confetti
+         */
+        const confettiCanvas = document.getElementById('confetti');
+        const cCtx = confettiCanvas.getContext('2d');
+        let confetti = [];
+
+        function startConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+            confettiCanvas.classList.remove('hidden');
+            
+            // Create particles
+            for(let i=0; i<100; i++) {
+                confetti.push({
+                    x: Math.random() * confettiCanvas.width,
+                    y: -10 - Math.random() * 50,
+                    color: ['#FFD700', '#39ff14', '#ffffff'][Math.floor(Math.random()*3)],
+                    size: Math.random() * 5 + 5,
+                    speed: Math.random() * 5 + 2,
+                    angle: Math.random() * 6.2
+                });
+            }
+            
+            let frame = 0;
+            function loop() {
+                cCtx.clearRect(0,0,confettiCanvas.width, confettiCanvas.height);
+                let active = false;
+                
+                confetti.forEach(c => {
+                    c.y += c.speed;
+                    c.angle += 0.1;
+                    c.x += Math.sin(c.angle);
+                    
+                    cCtx.fillStyle = c.color;
+                    cCtx.fillRect(c.x, c.y, c.size, c.size);
+                    
+                    if(c.y < confettiCanvas.height) active = true;
+                });
+                
+                if(active && frame < 200) { // Stop after ~3 seconds
+                    requestAnimationFrame(loop);
+                    frame++;
+                } else {
+                    confettiCanvas.classList.add('hidden');
+                    confetti = [];
+                }
+            }
+            loop();
+        }
+
+        /*
+         * 4. Task Button Interactions
+         */
+        document.querySelectorAll('.claimTaskBtn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if(this.disabled || this.innerText === 'Pending') return;
+                
+                // Change to claiming state
+                const originalText = this.innerText;
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                
+                setTimeout(() => {
+                    this.innerHTML = 'Claimed';
+                    this.classList.remove('btn-gold');
+                    this.classList.add('bg-gray-800', 'text-gray-500', 'border', 'border-gray-700', 'cursor-not-allowed');
+                    this.disabled = true;
+                    
+                    // Add mock reward
+                    updateBalance(50);
+                    addToFeed(50);
+                    
+                    // Change status tag in parent
+                    const parent = this.closest('.taskCard');
+                    // Optional: Visual cue on card
+                    parent.classList.add('opacity-50');
+                }, 1000);
+            });
+        });
+
+        /*
+         * 5. Investment Modal Management
+         */
+        const INVESTMENT_PRODUCTS = [
+            { name: 'Cassava Farm', amount: 5000, icon: '🥔', link: 'cassava.html' },
+            { name: 'Rice Plantation', amount: 20000, icon: '🌾', link: 'rice.html' },
+            { name: 'Cocoa Harvest', amount: 30000, icon: '🍫', link: 'cocoa.html' },
+            { name: 'Palm Oil Reserve', amount: 50000, icon: '🌴', link: 'palmoil.html' }
+        ];
+
+        const MINIMUM_BALANCE = 5000;
+
+        document.getElementById('useToInvestBtn').addEventListener('click', function() {
+            const currentBalance = parseFloat(document.getElementById('spendableBalance').innerText);
+            
+            // Check if user has minimum balance
+            if(currentBalance < MINIMUM_BALANCE) {
+                alert(`You need a minimum of ₦${MINIMUM_BALANCE.toLocaleString()} to invest.\nCurrent balance: ₦${currentBalance.toLocaleString()}`);
+                return;
+            }
+
+            // Open the investment modal
+            document.getElementById('investmentModal').classList.remove('hidden');
+            document.getElementById('modalOverlay').classList.remove('hidden');
+        });
+
+        // Close modal when clicking close button
+        document.getElementById('closeModal').addEventListener('click', function() {
+            document.getElementById('investmentModal').classList.add('hidden');
+            document.getElementById('modalOverlay').classList.add('hidden');
+        });
+
+        // Close modal when clicking overlay
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if(e.target === this) {
+                document.getElementById('investmentModal').classList.add('hidden');
+                document.getElementById('modalOverlay').classList.add('hidden');
+            }
+        });
+
+        // Handle investment product click
+        document.querySelectorAll('.investmentCard').forEach(card => {
+            card.addEventListener('click', function() {
+                const amount = parseInt(this.dataset.amount);
+                const currentBalance = parseFloat(document.getElementById('spendableBalance').innerText);
+                const productName = this.dataset.product;
+                const link = this.dataset.link;
+
+                // Check if user has sufficient balance
+                if(currentBalance < amount) {
+                    alert(`Insufficient balance.\nRequired: ₦${amount.toLocaleString()}\nYour balance: ₦${currentBalance.toLocaleString()}`);
+                    return;
+                }
+
+                // TODO: Connect to Supabase backend
+                // This will:
+                // 1. Deduct the investment amount from the user's balance
+                // 2. Create an investment record in the database
+                // 3. Update user's portfolio
+                // 4. Redirect to the investment product page
+
+                console.log(`Investment initiated for: ${productName}, Amount: ₦${amount}`);
+                
+                // For now, show confirmation and redirect
+                alert(`Investment of ₦${amount.toLocaleString()} in ${productName} initiated!`);
+                
+                // Close modal
+                document.getElementById('investmentModal').classList.add('hidden');
+                document.getElementById('modalOverlay').classList.add('hidden');
+                
+                // Redirect to product page (temporary - will be handled by Supabase callback later)
+                // window.location.href = link;
+            });
+        });
+
+    </script>
+
+    <!-- 🌾 INVESTMENT MODAL -->
+    <div id="modalOverlay" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-40 transition-opacity duration-300"></div>
+    
+    <div id="investmentModal" class="hidden fixed right-0 top-0 h-full w-full max-w-md bg-gradient-to-b from-gray-900 to-black border-l border-neonGreen/30 shadow-[0_0_40px_rgba(57,255,20,0.2)] z-50 overflow-y-auto transform transition-transform duration-300">
+        
+        <!-- Modal Header -->
+        <div class="sticky top-0 bg-black/80 backdrop-blur-sm border-b border-neonGreen/20 p-5 flex justify-between items-center">
+            <div>
+                <h2 class="text-2xl font-bold text-white">Investment Products</h2>
+                <p class="text-xs text-gray-400 mt-1">Select a farm to invest in</p>
+            </div>
+            <button id="closeModal" class="text-gray-400 hover:text-white transition text-2xl">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- Modal Content -->
+        <div class="p-5 space-y-4">
+            
+            <!-- Cassava Farm Card -->
+            <div class="investmentCard cursor-pointer group" data-product="Cassava Farm" data-amount="5000" data-link="cassava.html">
+                <div class="bg-gradient-to-br from-orange-900/30 to-orange-900/10 border border-orange-500/40 rounded-2xl p-5 hover:border-orange-500/70 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(255,140,0,0.3)]">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <p class="text-3xl mb-1">🥔</p>
+                            <h3 class="text-lg font-bold text-white">Cassava Farm</h3>
+                            <p class="text-xs text-gray-400 mt-1">Start-up Investment</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xl font-bold text-orange-400">₦5,000</p>
+                            <p class="text-[10px] text-gray-500">Min. Required</p>
+                        </div>
+                    </div>
+                    <div class="h-1 bg-gradient-to-r from-orange-500 to-transparent rounded-full mb-3 group-hover:from-orange-400"></div>
+                    <p class="text-xs text-gray-300">Affordable entry point. Best for beginners.</p>
+                    <div class="mt-3 flex items-center gap-1 text-neonGreen text-xs">
+                        <i class="fas fa-arrow-right"></i> Click to invest
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rice Plantation Card -->
+            <div class="investmentCard cursor-pointer group" data-product="Rice Plantation" data-amount="20000" data-link="rice.html">
+                <div class="bg-gradient-to-br from-yellow-900/30 to-yellow-900/10 border border-yellow-500/40 rounded-2xl p-5 hover:border-yellow-500/70 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(255,215,0,0.3)]">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <p class="text-3xl mb-1">🌾</p>
+                            <h3 class="text-lg font-bold text-white">Rice Plantation</h3>
+                            <p class="text-xs text-gray-400 mt-1">High-yield Crop</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xl font-bold text-yellow-400">₦20,000</p>
+                            <p class="text-[10px] text-gray-500">Min. Required</p>
+                        </div>
+                    </div>
+                    <div class="h-1 bg-gradient-to-r from-yellow-500 to-transparent rounded-full mb-3 group-hover:from-yellow-400"></div>
+                    <p class="text-xs text-gray-300">Steady returns with moderate investment.</p>
+                    <div class="mt-3 flex items-center gap-1 text-neonGreen text-xs">
+                        <i class="fas fa-arrow-right"></i> Click to invest
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cocoa Harvest Card -->
+            <div class="investmentCard cursor-pointer group" data-product="Cocoa Harvest" data-amount="30000" data-link="cocoa.html">
+                <div class="bg-gradient-to-br from-amber-900/30 to-amber-900/10 border border-amber-600/40 rounded-2xl p-5 hover:border-amber-600/70 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(217,119,6,0.3)]">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <p class="text-3xl mb-1">🍫</p>
+                            <h3 class="text-lg font-bold text-white">Cocoa Harvest</h3>
+                            <p class="text-xs text-gray-400 mt-1">Premium Product</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xl font-bold text-amber-400">₦30,000</p>
+                            <p class="text-[10px] text-gray-500">Min. Required</p>
+                        </div>
+                    </div>
+                    <div class="h-1 bg-gradient-to-r from-amber-500 to-transparent rounded-full mb-3 group-hover:from-amber-400"></div>
+                    <p class="text-xs text-gray-300">Premium agro product with excellent returns.</p>
+                    <div class="mt-3 flex items-center gap-1 text-neonGreen text-xs">
+                        <i class="fas fa-arrow-right"></i> Click to invest
+                    </div>
+                </div>
+            </div>
+
+            <!-- Palm Oil Reserve Card -->
+            <div class="investmentCard cursor-pointer group" data-product="Palm Oil Reserve" data-amount="50000" data-link="palmoil.html">
+                <div class="bg-gradient-to-br from-green-900/30 to-green-900/10 border border-green-500/40 rounded-2xl p-5 hover:border-green-500/70 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(34,197,94,0.3)]">
+                    <div class="flex items-start justify-between mb-3">
+                        <div>
+                            <p class="text-3xl mb-1">🌴</p>
+                            <h3 class="text-lg font-bold text-white">Palm Oil Reserve</h3>
+                            <p class="text-xs text-gray-400 mt-1">Premium Investment</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xl font-bold text-green-400">₦50,000</p>
+                            <p class="text-[10px] text-gray-500">Min. Required</p>
+                        </div>
+                    </div>
+                    <div class="h-1 bg-gradient-to-r from-green-500 to-transparent rounded-full mb-3 group-hover:from-green-400"></div>
+                    <p class="text-xs text-gray-300">High-value commodity for serious investors.</p>
+                    <div class="mt-3 flex items-center gap-1 text-neonGreen text-xs">
+                        <i class="fas fa-arrow-right"></i> Click to invest
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Section -->
+            <div class="bg-neonGreen/10 border border-neonGreen/30 rounded-xl p-4 mt-6 text-xs text-gray-300 space-y-2">
+                <div class="flex gap-2">
+                    <i class="fas fa-info-circle text-neonGreen flex-shrink-0 mt-0.5"></i>
+                    <div>
+                        <p class="font-semibold text-white mb-1">How it Works</p>
+                        <ul class="space-y-1 text-gray-400">
+                            <li>1. Select a farm product to invest in</li>
+                            <li>2. Amount is deducted from your earn wallet</li>
+                            <li>3. Track your investment growth in real-time</li>
+                            <li>4. Receive monthly dividends</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spacing for scroll -->
+            <div class="h-10"></div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

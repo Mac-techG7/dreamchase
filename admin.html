@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | DreamChase</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Outfit', sans-serif; background-color: #050505; color: #e2e8f0; }
+        .glass-panel { background: #111; border: 1px solid rgba(255,255,255,0.1); }
+        .btn-action { transition: all 0.2s; }
+        .btn-action:hover { transform: scale(1.05); }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="p-6 max-w-7xl mx-auto pb-20">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-8">
+        <h1 class="text-2xl font-bold text-white flex items-center gap-2">
+            <i data-lucide="shield-check" class="text-yellow-500"></i> 
+            <span>DreamChase Admin</span>
+        </h1>
+        <button id="logoutBtn" class="text-sm text-red-400 hover:text-red-300 border border-red-900/50 px-4 py-2 rounded-lg transition-colors hover:bg-red-900/10">Logout</button>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="glass-panel p-6 rounded-xl">
+            <p class="text-gray-500 text-xs uppercase tracking-wider">Total Users</p>
+            <h3 class="text-3xl font-bold text-white mt-1" id="stat-users">0</h3>
+        </div>
+        <div class="glass-panel p-6 rounded-xl border-l-4 border-green-500">
+            <p class="text-gray-500 text-xs uppercase tracking-wider">Total Deposits</p>
+            <h3 class="text-3xl font-bold text-green-400 mt-1" id="stat-deposits">₦0</h3>
+        </div>
+        <div class="glass-panel p-6 rounded-xl border-l-4 border-red-500">
+            <p class="text-gray-500 text-xs uppercase tracking-wider">Pending Withdrawals</p>
+            <h3 class="text-3xl font-bold text-red-400 mt-1" id="stat-withdrawals">0</h3>
+        </div>
+    </div>
+
+    <!-- PENDING DEPOSITS -->
+    <div class="mb-10">
+        <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <i data-lucide="arrow-down-circle" class="text-green-500"></i> Pending Deposits
+        </h2>
+        <div class="glass-panel rounded-xl overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-white/5 text-xs uppercase text-gray-400">
+                    <tr>
+                        <th class="p-4">User</th>
+                        <th class="p-4">Amount</th>
+                        <th class="p-4">Date</th>
+                        <th class="p-4">Proof</th>
+                        <th class="p-4">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="deposit-list" class="text-sm divide-y divide-white/5">
+                    <tr><td colspan="5" class="p-4 text-center text-gray-500">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- PENDING WITHDRAWALS -->
+    <div class="mb-10">
+        <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <i data-lucide="arrow-up-circle" class="text-red-500"></i> Pending Withdrawals
+        </h2>
+        <div class="glass-panel rounded-xl overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-white/5 text-xs uppercase text-gray-400">
+                    <tr>
+                        <th class="p-4">User</th>
+                        <th class="p-4">Amount</th>
+                        <th class="p-4">Details</th>
+                        <th class="p-4">Date</th>
+                        <th class="p-4">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="withdrawal-list" class="text-sm divide-y divide-white/5">
+                    <tr><td colspan="5" class="p-4 text-center text-gray-500">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- USER MANAGEMENT -->
+    <div class="mb-8">
+        <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+            <i data-lucide="users" class="text-blue-500"></i> Recent Users
+        </h2>
+        <div class="glass-panel rounded-xl overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-white/5 text-xs uppercase text-gray-400">
+                    <tr>
+                        <th class="p-4">Name</th>
+                        <th class="p-4">Email</th>
+                        <th class="p-4">Balance</th>
+                        <th class="p-4">Invites</th>
+                        <th class="p-4">Status</th>
+                        <th class="p-4">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="user-list" class="text-sm divide-y divide-white/5">
+                    <tr><td colspan="6" class="p-4 text-center text-gray-500">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imgModal" class="fixed inset-0 z-50 hidden bg-black/90 flex items-center justify-center p-4 cursor-pointer" onclick="this.classList.add('hidden')">
+        <div class="relative max-w-3xl max-h-[90vh]">
+            <img id="modalImage" src="" class="max-h-[85vh] max-w-full rounded-lg border border-white/20 shadow-2xl">
+            <p class="text-center text-gray-400 text-sm mt-2">Click anywhere to close</p>
+        </div>
+    </div>
+
+    <script src="js/supabase-config.js"></script>
+    <script src="js/admin.js"></script>
+    <script>
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    </script>
+</body>
+</html>

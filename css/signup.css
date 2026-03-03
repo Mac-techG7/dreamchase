@@ -1,0 +1,310 @@
+/* --- CSS VARIABLES & RESET --- */
+:root {
+  --bg-dark: #050505;
+  --card-bg: rgba(20, 20, 20, 0.85);
+  --neon-green: #39ff14;
+  --neon-glow: 0 0 10px rgba(57, 255, 20, 0.5);
+  --gold-start: #FFD700;
+  --gold-end: #B8860B;
+  --gold-shine: linear-gradient(135deg, #FFD700, #FDB931, #B8860B);
+  --text-main: #ffffff;
+  --text-muted: #a0a0a0;
+  --error-red: #ff4d4d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-dark);
+  /* Subtle animated dark background */
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(57, 255, 20, 0.08), transparent 25%), 
+    radial-gradient(circle at 85% 30%, rgba(255, 215, 0, 0.08), transparent 25%);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* --- CONTAINER & CARD --- */
+.signup-container {
+  width: 100%;
+  max-width: 450px;
+  position: relative;
+}
+
+/* Sparkle effect behind card */
+.signup-container::before {
+  content: '';
+  position: absolute;
+  top: -2px; left: -2px; right: -2px; bottom: -2px;
+  background: linear-gradient(45deg, var(--neon-green), transparent, var(--gold-start), transparent);
+  z-index: -1;
+  border-radius: 18px;
+  filter: blur(10px);
+  opacity: 0.5;
+  animation: borderGlow 6s linear infinite;
+}
+
+@keyframes borderGlow {
+  0% { filter: blur(10px); opacity: 0.5; }
+  50% { filter: blur(15px); opacity: 0.7; }
+  100% { filter: blur(10px); opacity: 0.5; }
+}
+
+.signup-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 40px 30px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  text-align: center;
+}
+
+/* --- TYPOGRAPHY --- */
+.logo-icon {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  display: inline-block;
+  filter: drop-shadow(0 0 5px var(--neon-green));
+}
+
+h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.8rem;
+  margin-bottom: 8px;
+  background: var(--gold-shine);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 30px;
+}
+
+/* --- GOOGLE BUTTON --- */
+.google-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background: #fff;
+  color: #333;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.google-btn:hover {
+  background: #f1f1f1;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 25px 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.divider::before, .divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.divider span {
+  padding: 0 10px;
+}
+
+/* --- FORM INPUTS --- */
+.input-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  margin-left: 2px;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.input-wrapper input {
+  width: 100%;
+  /* Added padding-right to prevent text from overlapping the eye icon */
+  padding: 12px 45px 12px 15px; 
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: var(--text-main);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.input-wrapper input:focus {
+  outline: none;
+  border-color: var(--neon-green);
+  box-shadow: var(--neon-glow), inset 0 0 10px rgba(57, 255, 20, 0.1);
+}
+
+/* Placeholder styling */
+::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* Eye Icon */
+.toggle-password {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.3s;
+  /* Added z-index to ensure it is clickable */
+  z-index: 10;
+}
+
+.toggle-password:hover {
+  color: var(--gold-start);
+}
+
+/* Password Hints */
+.password-hints {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.hint-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hint-item.valid {
+  color: var(--neon-green);
+}
+
+.hint-item.valid i {
+  text-shadow: 0 0 5px var(--neon-green);
+}
+
+/* --- ALERT BOX --- */
+.form-alert {
+  margin-top: 20px;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  display: none; /* Hidden by default */
+  text-align: left;
+}
+.form-alert.success {
+  color: #00ff88;
+  background: rgba(0, 255, 136, 0.1);
+  padding: 10px;
+  border-radius: 5px;
+}
+.form-alert.error {
+  color: #ff4d4d;
+  background: rgba(255, 77, 77, 0.1);
+  padding: 10px;
+  border-radius: 5px;
+}
+
+/* --- SUBMIT BUTTON --- */
+.submit-btn {
+  width: 100%;
+  margin-top: 25px;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--gold-shine);
+  color: #000; /* Black text for contrast against gold */
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+/* --- FOOTER --- */
+.small {
+  margin-top: 15px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.small a, .footer-text a {
+  color: var(--gold-start);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.small a:hover, .footer-text a:hover {
+  color: var(--neon-green);
+  text-shadow: 0 0 5px var(--neon-green);
+}
+
+.footer-text {
+  margin-top: 25px;
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 480px) {
+  .signup-card {
+    padding: 30px 20px;
+  }
+  h1 {
+    font-size: 1.5rem;
+  }
+}

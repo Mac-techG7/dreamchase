@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create Account | Nova</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/signup.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+  <main class="signup-container">
+    <section class="signup-card">
+      <div class="logo-icon">🌿</div>
+      <h1>Create Account</h1>
+      <p class="subtitle">Secure sign up — grow wealth through agriculture</p>
+
+      <button id="googleBtn" class="google-btn">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google G" style="width: 20px; height: 20px;">
+        Sign up with Google
+      </button>
+
+      <div class="divider"><span>or with Email / Phone</span></div>
+
+      <form id="signupForm" novalidate>
+        
+        <div class="input-grid">
+          
+          <div class="input-group">
+            <label for="name">Full Name</label>
+            <div class="input-wrapper">
+              <input id="name" name="name" type="text" placeholder="John Doe" required />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="contact">Email Address</label>
+            <div class="input-wrapper">
+              <input id="contact" name="contact" type="email" placeholder="name@example.com" required />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="phone">Phone Number</label>
+            <div class="input-wrapper">
+              <input id="phone" name="phone" type="tel" placeholder="08012345678" required />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="password">Password</label>
+            <div class="input-wrapper">
+              <input id="password" name="password" type="password" placeholder="Create a password" required />
+              <i class="fa-solid fa-eye-slash toggle-password" id="togglePassword" data-target="password"></i>
+            </div>
+            
+            <div class="password-hints">
+              <span id="hint-len" class="hint-item"><i class="fa-solid fa-circle-check"></i> 8+ Chars</span>
+              <span id="hint-cap" class="hint-item"><i class="fa-solid fa-circle-check"></i> Uppercase</span>
+              <span id="hint-num" class="hint-item"><i class="fa-solid fa-circle-check"></i> Number</span>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <div class="input-wrapper">
+              <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Confirm password" required />
+              <i class="fa-solid fa-eye-slash toggle-password" id="toggleConfirmPassword" data-target="confirmPassword"></i>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="referredBy">Referral Code (Optional)</label>
+            <div class="input-wrapper">
+              <input id="referredBy" name="referredBy" type="text" placeholder="Enter code to earn bonus" />
+              <i class="fa-solid fa-gift" style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: var(--gold-start);"></i>
+            </div>
+            <p class="small" style="margin-top: 5px; color: var(--neon-green);">
+              <i class="fa-solid fa-circle-info"></i> Use a friend's code to get a signup bonus!
+            </p>
+          </div>
+
+        <div id="formAlert" class="form-alert"></div>
+
+        <button id="signupBtn" type="submit" class="submit-btn">
+          Create Account
+        </button>
+
+        <p class="small">
+          By continuing, you agree to our <a href="#">Terms of Service</a> & <a href="#">Privacy Policy</a>.
+        </p>
+      </form>
+
+      <p class="footer-text">
+        Already a member? <a href="login.html">Login</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="js/supabase-config.js"></script>
+  <script src="js/signup.js"></script>
+</body>
+</html>                                  

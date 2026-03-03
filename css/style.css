@@ -1,0 +1,219 @@
+/* --- Root Variables --- */
+:root {
+  --dark-soil: #141210;
+  --green: #39ff14;
+  --gold: #d4af37;
+  --fade: rgba(255,255,255,0.1);
+  --transition: all 0.3s ease;
+}
+
+/* --- Base Body Styles --- */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  background: var(--dark-soil);
+  overflow: hidden; /* Prevents scrollbars from the leaves */
+  position: relative;
+}
+
+/* --- Hero & Overlay Setup --- */
+.hero {
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  background: url('../images/farm-bg.jpg') center/cover no-repeat;
+  background-size: cover; /* Ensure background covers even on small screens */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.overlay {
+  position: absolute;
+  top: 0; 
+  left: 0;
+  width: 100%; 
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  z-index: 2; /* Sits above the background */
+}
+
+/* --- New 3D Falling Leaves --- */
+.leaves-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3; /* Sits above the overlay */
+}
+
+.leaf {
+  position: absolute;
+  top: -50px; /* Start off-screen */
+  opacity: 0;
+  animation: fall linear infinite;
+}
+
+.leaf::before {
+  content: '🍂'; /* Leaf emoji */
+  font-size: 1em; /* Size will be controlled by parent */
+  color: var(--gold);
+  /* This creates the "shining" effect */
+  text-shadow: 0 0 8px var(--gold), 0 0 15px var(--gold);
+}
+
+/* Animation for the fall */
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg) rotateX(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(720deg) rotateX(360deg);
+    opacity: 0;
+  }
+}
+
+/* Create the "3D" illusion with varied animations */
+.leaf:nth-child(1) { left: 5%; animation-duration: 14s; animation-delay: -2s; font-size: 25px; }
+.leaf:nth-child(2) { left: 15%; animation-duration: 10s; animation-delay: 0s; font-size: 18px; }
+.leaf:nth-child(3) { left: 25%; animation-duration: 12s; animation-delay: -5s; font-size: 30px; }
+.leaf:nth-child(4) { left: 35%; animation-duration: 9s; animation-delay: -3s; font-size: 22px; }
+.leaf:nth-child(5) { left: 45%; animation-duration: 15s; animation-delay: -1s; font-size: 28px; }
+.leaf:nth-child(6) { left: 55%; animation-duration: 11s; animation-delay: -7s; font-size: 17px; }
+.leaf:nth-child(7) { left: 65%; animation-duration: 13s; animation-delay: -4s; font-size: 24px; }
+.leaf:nth-child(8) { left: 75%; animation-duration: 8s; animation-delay: -2s; font-size: 32px; }
+.leaf:nth-child(9) { left: 85%; animation-duration: 12s; animation-delay: -6s; font-size: 20px; }
+.leaf:nth-child(10) { left: 95%; animation-duration: 10s; animation-delay: -8s; font-size: 26px; }
+.leaf:nth-child(11) { left: 50%; animation-duration: 16s; animation-delay: -4s; font-size: 21px; }
+.leaf:nth-child(12) { left: 20%; animation-duration: 11s; animation-delay: -9s; font-size: 29px; }
+
+
+/* --- Content Styling --- */
+.content {
+  position: relative;
+  z-index: 4; /* Sits on top of everything */
+  padding: 20px; /* Add some padding for smaller screens */
+  max-width: 90%; /* Ensure content doesn't stretch too wide */
+  margin: 0 auto;
+}
+
+/* Professional Logo Style */
+.content .logo {
+  width: 140px;
+  height: auto;
+  margin-bottom: 15px;
+  /* Adds a professional "lift" effect */
+  filter: drop-shadow(0 5px 15px rgba(0,0,0,0.4));
+}
+
+/* DreamChase (Gold, Green, Black) */
+.content h1 {
+  font-size: 4.5rem; /* Large and impactful */
+  font-weight: 900;
+  margin: 0;
+  line-height: 1.1;
+  /* Gradient text effect */
+  background: linear-gradient(
+    60deg,
+    var(--gold) 20%,
+    var(--green) 60%,
+    #111 90% /* Dark black */
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Adds a subtle outline for definition */
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
+}
+
+/* Slogan Style */
+.content .slogan {
+  font-size: 1.5rem;
+  color: var(--green); /* Green color as requested */
+  font-weight: 600;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+  margin-top: 5px;
+}
+
+/* Tagline Style */
+.content .tagline {
+  font-size: 1.1rem;
+  color: #eee;
+  margin-bottom: 30px;
+}
+
+/* --- Button Customization --- */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+/* Base button (White "Login") */
+.btn {
+  background: white;
+  color: var(--dark-soil);
+  text-decoration: none;
+  padding: 10px 25px;
+  border-radius: 25px;
+  font-weight: bold;
+  transition: var(--transition);
+  border: 2px solid white;
+  min-width: 160px; /* Give buttons a consistent width */
+  text-align: center;
+}
+
+.btn:hover {
+  background: transparent;
+  color: white;
+}
+
+/* Alt button (Green "Create Account") */
+.btn.alt {
+  background: var(--green);
+  color: black;
+  border: 2px solid var(--green);
+}
+
+.btn.alt:hover {
+  background: transparent;
+  color: var(--green);
+}
+
+/* --- Responsive Adjustments for Mobile --- */
+@media (max-width: 768px) {
+  .content h1 {
+    font-size: 2.8rem; /* Smaller font size for mobile */
+  }
+
+  .content .slogan {
+    font-size: 1.2rem;
+  }
+
+  .content .tagline {
+    font-size: 0.9rem;
+  }
+
+  .buttons {
+    flex-direction: column; /* Stack buttons vertically */
+    align-items: center; /* Center them horizontally */
+    gap: 10px; /* Reduce gap between stacked buttons */
+  }
+
+  .btn {
+    width: 80%; /* Make buttons take more width on mobile */
+    max-width: 250px; /* Prevent them from becoming too wide */
+  }
+
+  .content .logo {
+    width: 100px; /* Smaller logo for mobile */
+  }
+}

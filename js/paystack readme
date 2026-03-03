@@ -1,0 +1,85 @@
+PAYSTACK INTEGRATION README (DreamChase)
+
+Status
+- Current mode: TEST (pk_test key in frontend)
+- Frontend flow in use: js/wallet.js -> supabase.functions.invoke('paystack-verify')
+
+Files Involved
+- wallet.html
+- js/wallet.js
+- js/supabase-config.js
+- supabase_setup.sql (tables/policies)
+
+Flow (How It Should Work)
+1. User enters deposit amount and clicks Pay Now.
+2. Paystack popup opens using public test key.
+3. On success callback, frontend sends reference + amount + user_id to Supabase Edge Function: paystack-verify.
+4. Edge function verifies transaction directly with Paystack using SECRET key.
+5. If verification is valid and status is successful:
+   - Insert a deposit transaction record (completed)
+   - Credit user balance
+   - Prevent duplicate credit if same reference is sent again (idempotency)
+6. Frontend reloads wallet balance.
+
+Important Security Rule
+- Never verify payment on frontend only.
+- Verification must happen on backend (Edge Function) with PAYSTACK_SECRET_KEY.
+
+What To Keep In Test Mode For Now
+- Frontend key: pk_test_xxx (public key)
+- Backend secret: sk_test_xxx (stored in Supabase secrets, not in JS)
+
+Recommended Backend Requirements
+- Edge Function: paystack-verify
+  - Input: { reference, amount, user_id }
+  - Verify with Paystack API
+  - Confirm currency is NGN
+  - Confirm amount matches expected amount
+  - Confirm transaction status = success
+  - Enforce idempotency on reference
+- Database updates should be atomic (single transaction):
+  - Update profiles.balance += amount
+  - Insert into transactions(type='deposit', status='completed', description includes reference)
+
+Idempotency (Must Have)
+- Add a unique constraint/index tied to Paystack reference so one reference cannot credit twice.
+- If duplicate reference is received, return success=false with clear message like "Already processed".
+
+Current Gaps In This Repo
+- paystack-verify function code is not present in this repo.
+- SQL function record_paystack_deposit is referenced in root wallet.js but not found in SQL files.
+- There are 2 wallet scripts in project:
+  - js/wallet.js (new flow: Edge Function)
+  - wallet.js (old flow: RPC)
+  Standardize on one flow to avoid confusion.
+
+Frontend Consistency Fixes To Do
+- Minimum amount mismatch:
+  - Logic currently checks amount >= 100
+  - Placeholder says Min: 5000
+  Make both the same value.
+- Encoding issue in some files shows "₦" instead of "?".
+
+How To Test (Before Going Live)
+1. Open wallet and enter valid test deposit amount.
+2. Complete payment in Paystack test popup.
+3. Confirm edge function returns success.
+4. Confirm one transaction row is inserted (type=deposit, status=completed).
+5. Confirm profile balance increased exactly once.
+6. Retry same reference (manually or replay) and confirm no double credit.
+
+Go-Live Checklist (Later)
+1. Replace pk_test with pk_live in frontend.
+2. Set sk_live in Supabase secret store.
+3. Confirm webhook/signature handling if used.
+4. Re-test full deposit flow with small real amount.
+5. Monitor logs for failed verifications and duplicates.
+
+Quick Notes
+- Public key is safe in frontend.
+- Secret key must stay backend only.
+- Amount sent to Paystack popup is in kobo (amount * 100).
+
+Owner Reminder
+- You said you will replace test key later. That is correct.
+- Do not switch to live key until backend verification and idempotency are confirmed.

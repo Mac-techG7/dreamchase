@@ -1,0 +1,87 @@
+
+
+i want you to ensure that this website is fully functional ready for hosting no bugs and deployable after we will test it the backend and php logic should be excellent .
+first we will work on the index make sure when user enters the website the page loads properly user can click create account or login it will take the user to the page 
+
+
+
+signup: we will skip the login or signup  to google for now make sure the the email and phone number works perfectly 
+when a user create an account a refferal code will be generated for that account and can be used to invite people an earn 100naira which will enter the earn wallet that can  be only use to invest. any refferal code that is beening generate should work multiple times when use to invite a friend if the user credential has been verified after creating the account, a successful pop up and redirect to the dashboard
+
+login : should be able to know the credential that the user use to create the account and if valid a successful pop up and redirect to the dashboard
+
+dashboard: the balance should show and  be able to read the amount of money deposited in the site as it is in  the wallet page and when user deposit and withdraw. the balance card "active invest plan" should  show the "active investment plan balance" the number of farm the users has invested.
+
+   *daily profit:balance card (the total amount of profit together during the 15days cycle of each farm invested the total profit  should be together)
+   from the page users should be able to navigate freely buy clicking other tab
+
+
+   Farm product: each of the farm product, when the "investment button" is beening tap in the dashboard page it should take the user to the specific farm a page when the user want to  invest with the specified amount of money for the farm, the specif  money should be deducted from the dashboard balance and enter into  slot 1 after 3 days the next slot would open for investment that is how it will work till the slot are occupied and they will be a daily popup from the agreed profit money that will be earned for {example cassava profit is 666 naira each day the popout will come out saying your dailyprofit 666 naira so it will be for the rest of the farm product until the 15days cycle} after the 15days  then the money agreed that a farm product will produced or earned,then  from the farm product in each slot will go back to the dashboard balance which will reflect in the wallet balance and can be withdraw only if 1 person is been invited 
+
+
+   wallet: the balance card should show the ammount of money deposited. the "active investment balance should show the number of farm invested" the "total earning" the money popup that is beeing earned  that should be in the balance.  make the active investment  balance and total earning balance to be as will discused in the dashboard for the active investment plan and the daily profit they are the same just in different page
+   the minimum deposit should be 5000 naira
+withdraw requirement should be just to invite one person for a user to withdraw,it only opay and palmpay that can be used to deposit and withdraw for now letter we will add other banks
+
+the recent trancation should be the recent activities in the "deposit" "withdraw" and "dailyprofit" it should not be hardcoded is should show the live activities 
+
+from the page users should be able to navigate freely buy clicking other tab
+
+
+EARN page: the earn wallet balance should come from the dailyspin and the mission listed in the page 
+redesign the spin wheel when the middle or the spin button  is beening clicked it will spin fast and the  money that would be earned will stop at the green arrow . the spin can only work once a day and the amount that would be win should depend on the tierlevel
+tier level, if a users is in a particular tier it should indicate and glow than the others Bronze
+₦10-20
+Silver
+₦30-50
+Gold
+₦70-100
+Diamond
+₦150+ this should be the amount that the user will gain depending on the tierlevel 
+the mission
+ Daily Login
++₦10
+Log in to your dashboard daily.
+
+Claimed
+Join Telegram
++₦50
+Join our official community channel.
+
+Claim
+Invite 5 Friends
++₦500
+Get bonus for growing the team.
+any money won should be recorded in the activity
+users should be able to offer the mission to get reward that can only be added to the earn page, EARN WALLET BALANCe and can only be used to invest 
+you should create a link were i can put my whatsapp group number and telegram users name so users can be able to join the dream chase social group.
+
+
+REFFERRAL PAGE: it shows the total number of invites the user has invited so farm  the total number of earning the users has earned
+farm rank Farmer Ranks
+Bronze
+1-4 Invites
+
+Silver
+5-9 Invites
+
+Gold
+10-19 Invites
+
+Diamond
+20+ Invites the current tierlevel or farm rank should glow than the rest its depend on  the number of friends invited
+the unique refferal code that will  be generated from the signup were user create account should be stored in the refer page and can be copied the social medial is the link to join the dreamchase social media  group  
+the farm product should show their reward 
+and live activities of users that has deposited, earned and withdraw should show and some other dummie user incase their has not beeing any customer activity it should be randomly generated to look real
+the chatadmin support link when clicked should take users to the help page 
+
+PROFILE PAGE : the image selected in it should appear in all the profile circle for each page and were any profile circle in each page is clicked it will navigate to the profile page 
+it should store all users credentials 
+USERS can till update their password 
+
+stil work on admin part
+
+
+NOTE; all the logic should matches the website ui/ux you can still add yours if needed make everything proffesional ready to test deploy and host you add cool stuff just make sure everything works perfectly fine.
+
+STeps take it step by step if one step is done you wait and tell me i will give you order to countinue so everything will not be jampacked and overwhealming

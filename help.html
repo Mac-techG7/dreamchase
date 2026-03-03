@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamChase | Support & Plans</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: {
+                        fintech: {
+                            bg: '#050505',
+                            card: '#111111',
+                            gold: '#FFD700',
+                            neon: '#34d399',
+                            text: '#e2e8f0',
+                            muted: '#94a3b8',
+                            chat: '#1a1a1a'
+                        }
+                    },
+                    boxShadow: {
+                        'neon': '0 0 15px rgba(52, 211, 153, 0.4)',
+                        'gold': '0 0 15px rgba(255, 215, 0, 0.4)',
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s infinite',
+                        'slide-up': 'slideUp 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0b14; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+        
+        .glass-panel {
+            background: rgba(15, 15, 20, 0.85);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* FAQ Accordion Styles */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] summary ~ * {
+            animation: slideUp 0.3s ease-in-out;
+        }
+        details[open] .arrow-icon {
+            transform: rotate(180deg);
+            color: #FFD700;
+        }
+        details[open] {
+            border-color: rgba(255, 215, 0, 0.3);
+            background: rgba(255, 215, 0, 0.03);
+        }
+
+        /* Chat Window Styles */
+        .chat-bubble-user {
+            background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+            color: black;
+            border-radius: 18px 18px 0 18px;
+        }
+        .chat-bubble-admin {
+            background: #262626;
+            color: #e2e8f0;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 18px 18px 18px 0;
+        }
+
+        #particle-canvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; pointer-events: none;
+            background: radial-gradient(circle at 50% 10%, #111 0%, #000 100%);
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-black text-fintech-text font-sans antialiased">
+
+    <canvas id="particle-canvas"></canvas>
+
+    <main class="relative z-10 pt-6 pb-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-8">
+            <div class="flex flex-col">
+                <h1 class="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
+                    DreamChase <span class="text-fintech-neon">Support</span>
+                </h1>
+                <p class="text-xs text-fintech-gold uppercase tracking-widest">Help Center & Plans</p>
+            </div>
+            <a href="referral.html" class="group flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-fintech-gold/20 hover:border-fintech-gold hover:shadow-gold transition-all duration-300">
+                <i class="fa-solid fa-arrow-left text-fintech-gold group-hover:-translate-x-1 transition-transform"></i>
+                <span class="text-sm font-medium text-fintech-gold">Back</span>
+            </a>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="text-center mb-12 animate-slide-up">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-3">How can we help you grow?</h2>
+            <div class="relative max-w-lg mx-auto">
+                <input type="text" placeholder="Search for answers..." class="w-full bg-fintech-card/80 border border-white/10 rounded-2xl py-3 pl-12 pr-4 text-white focus:outline-none focus:border-fintech-gold/50 transition-all focus:shadow-gold">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500"></i>
+            </div>
+        </section>
+
+        <!-- GRID LAYOUT: FAQ (Left) & PLANS (Right) -->
+        <div class="grid lg:grid-cols-3 gap-8">
+            
+            <!-- LEFT COLUMN: FAQ (Span 2) -->
+            <div class="lg:col-span-2 space-y-4">
+                <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-question text-fintech-neon"></i> Frequently Asked Questions
+                </h3>
+
+                <!-- FAQ Item 1 -->
+                <details class="glass-panel rounded-xl group transition-all duration-300">
+                    <summary class="flex justify-between items-center p-5 cursor-pointer">
+                        <span class="font-medium text-white group-hover:text-fintech-gold transition-colors">How do investment slots work?</span>
+                        <i class="fa-solid fa-chevron-down arrow-icon text-gray-500 transition-transform duration-300"></i>
+                    </summary>
+                    <div class="px-5 pb-5 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
+                        Our investments are divided into slots to ensure sustainable growth. 
+                        For most plans, <strong>Slot 1</strong> is open immediately. 
+                        Subsequent slots (2, 3, etc.) unlock <strong>3 days</strong> after you invest in the previous slot. 
+                        This staggered approach protects the farm's cash flow.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 2 -->
+                <details class="glass-panel rounded-xl group transition-all duration-300">
+                    <summary class="flex justify-between items-center p-5 cursor-pointer">
+                        <span class="font-medium text-white group-hover:text-fintech-gold transition-colors">When can I withdraw my profits?</span>
+                        <i class="fa-solid fa-chevron-down arrow-icon text-gray-500 transition-transform duration-300"></i>
+                    </summary>
+                    <div class="px-5 pb-5 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
+                        Daily profits accumulate in your investment balance. However, these funds are locked in the agricultural cycle. 
+                        The total return (Capital + Profit) is released to your <strong>Main Balance</strong> automatically at the end of the <strong>30-day cycle</strong>.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 3 -->
+                <details class="glass-panel rounded-xl group transition-all duration-300">
+                    <summary class="flex justify-between items-center p-5 cursor-pointer">
+                        <span class="font-medium text-white group-hover:text-fintech-gold transition-colors">Is my capital secure?</span>
+                        <i class="fa-solid fa-chevron-down arrow-icon text-gray-500 transition-transform duration-300"></i>
+                    </summary>
+                    <div class="px-5 pb-5 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
+                        Yes. DreamChase partners with insured agricultural firms. 
+                        We also maintain a <strong>Reserve Fund</strong> (like our Palm Oil Reserve) to cover unexpected market fluctuations, ensuring your returns are stable.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 4 -->
+                <details class="glass-panel rounded-xl group transition-all duration-300">
+                    <summary class="flex justify-between items-center p-5 cursor-pointer">
+                        <span class="font-medium text-white group-hover:text-fintech-gold transition-colors">How does the Premium Palm Oil plan differ?</span>
+                        <i class="fa-solid fa-chevron-down arrow-icon text-gray-500 transition-transform duration-300"></i>
+                    </summary>
+                    <div class="px-5 pb-5 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
+                        The Palm Oil Reserve is our high-yield tier. Unlike others, it has only <strong>1 Slot</strong> with a higher entry price (₦20,000) 
+                        but offers a significantly higher daily return, resulting in a total payout of <strong>₦75,000</strong>.
+                    </div>
+                </details>
+            </div>
+
+            <!-- RIGHT COLUMN: INVESTMENT PLANS MINI-VIEW -->
+            <div class="lg:col-span-1">
+                <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-layer-group text-fintech-gold"></i> Investment Plans
+                </h3>
+                
+                <div class="space-y-4">
+                    
+                    <!-- Cassava Card -->
+                    <div onclick="window.location.href='cassava.html'" class="glass-panel p-4 rounded-2xl flex items-center gap-4 hover:border-fintech-neon/50 transition-colors group cursor-pointer">
+                        <div class="w-12 h-12 rounded-xl bg-gray-800 bg-cover bg-center flex-shrink-0" style="background-image: url('https://images.unsplash.com/photo-1592982537447-6f2a6a0c7c18?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80');"></div>
+                        <div class="flex-grow">
+                            <h4 class="text-sm font-bold text-white group-hover:text-fintech-neon">Cassava Farm</h4>
+                            <p class="text-xs text-gray-400">Entry: ₦3,000 • 4 Slots</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-xs text-fintech-gold font-bold">₦10,500</span>
+                            <span class="text-[10px] text-gray-500">Return</span>
+                        </div>
+                    </div>
+
+                    <!-- Rice Card -->
+                    <div onclick="window.location.href='rice.html'" class="glass-panel p-4 rounded-2xl flex items-center gap-4 hover:border-fintech-neon/50 transition-colors group cursor-pointer">
+                        <div class="w-12 h-12 rounded-xl bg-gray-800 bg-cover bg-center flex-shrink-0" style="background-image: url('https://images.unsplash.com/photo-1536617621972-069502970725?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80');"></div>
+                        <div class="flex-grow">
+                            <h4 class="text-sm font-bold text-white group-hover:text-fintech-neon">Rice Plantation</h4>
+                            <p class="text-xs text-gray-400">Entry: ₦5,000 • 3 Slots</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-xs text-fintech-gold font-bold">₦16,500</span>
+                            <span class="text-[10px] text-gray-500">Return</span>
+                        </div>
+                    </div>
+
+                    <!-- Cocoa Card -->
+                    <div onclick="window.location.href='cocoa.html'" class="glass-panel p-4 rounded-2xl flex items-center gap-4 hover:border-fintech-neon/50 transition-colors group cursor-pointer">
+                        <div class="w-12 h-12 rounded-xl bg-gray-800 bg-cover bg-center flex-shrink-0" style="background-image: url('https://images.unsplash.com/photo-1626262446959-17a4e405b57f?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80');"></div>
+                        <div class="flex-grow">
+                            <h4 class="text-sm font-bold text-white group-hover:text-fintech-neon">Cocoa Harvest</h4>
+                            <p class="text-xs text-gray-400">Entry: ₦10,000 • 2 Slots</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-xs text-fintech-gold font-bold">₦22,500</span>
+                            <span class="text-[10px] text-gray-500">Return</span>
+                        </div>
+                    </div>
+
+                    <!-- Premium Card -->
+                    <div onclick="window.location.href='palmoil.html'" class="bg-gradient-to-r from-fintech-gold/10 to-transparent border border-fintech-gold/30 p-4 rounded-2xl flex items-center gap-4 hover:border-fintech-gold transition-colors group cursor-pointer shadow-gold">
+                        <div class="w-12 h-12 rounded-xl bg-gray-800 bg-cover bg-center flex-shrink-0" style="background-image: url('https://images.unsplash.com/photo-1597916829826-02e5bb4a54e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80');"></div>
+                        <div class="flex-grow">
+                            <h4 class="text-sm font-bold text-white group-hover:text-fintech-gold">Palm Oil <i class="fa-solid fa-crown text-[10px] text-fintech-gold"></i></h4>
+                            <p class="text-xs text-gray-400">Entry: ₦20,000 • 1 Slot</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-xs text-fintech-neon font-bold">₦75,000</span>
+                            <span class="text-[10px] text-gray-500">Return</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FLOATING CHAT BUTTON -->
+    <button onclick="toggleChat()" class="fixed bottom-6 right-6 w-14 h-14 bg-fintech-neon rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(52,211,153,0.6)] hover:scale-110 transition-transform z-50 group">
+        <i class="fa-solid fa-headset text-black text-xl group-hover:animate-pulse"></i>
+        <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full border-2 border-black"></span>
+    </button>
+
+    <!-- LIVE CHAT MODAL -->
+    <div id="chat-widget" class="fixed bottom-24 right-6 w-80 md:w-96 h-[500px] glass-panel rounded-2xl flex flex-col shadow-2xl z-40 transform translate-y-10 opacity-0 pointer-events-none transition-all duration-300">
+        
+        <!-- Chat Header -->
+        <div class="p-4 border-b border-white/10 bg-black/40 rounded-t-2xl flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="relative">
+                    <div class="w-10 h-10 rounded-full bg-gray-700 overflow-hidden border border-fintech-neon">
+                        <img src="https://i.pravatar.cc/150?img=12" alt="Admin" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-black rounded-full"></div>
+                </div>
+                <div>
+                    <h4 class="text-sm font-bold text-white">Admin Support</h4>
+                    <p class="text-[10px] text-fintech-neon animate-pulse">Online</p>
+                </div>
+            </div>
+            <button onclick="toggleChat()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+
+        <!-- Chat Messages -->
+        <div id="chat-messages" class="flex-grow p-4 overflow-y-auto space-y-4 custom-scrollbar">
+            <!-- Welcome Message -->
+            <div class="flex flex-col items-start max-w-[85%]">
+                <div class="chat-bubble-admin p-3 text-sm">
+                    Hello! Welcome to DreamChase Support. How can I assist you with your investments today? 👋
+                </div>
+                <span class="text-[10px] text-gray-600 mt-1 ml-1">Just now</span>
+            </div>
+        </div>
+
+        <!-- Chat Input -->
+        <div class="p-4 border-t border-white/10 bg-black/40 rounded-b-2xl">
+            <form onsubmit="sendMessage(event)" class="relative">
+                <input id="chat-input" type="text" placeholder="Type your message..." class="w-full bg-fintech-chat border border-white/10 rounded-full py-3 pl-4 pr-12 text-sm text-white focus:outline-none focus:border-fintech-neon/50">
+                <button type="submit" class="absolute right-2 top-1/2 transform -translate-y-1/2 w-8 h-8 bg-fintech-neon rounded-full flex items-center justify-center hover:bg-green-400 transition-colors">
+                    <i class="fa-solid fa-paper-plane text-black text-xs"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // --- 1. Chat Functionality ---
+        const chatWidget = document.getElementById('chat-widget');
+        let isChatOpen = false;
+
+        function toggleChat() {
+            isChatOpen = !isChatOpen;
+            if (isChatOpen) {
+                chatWidget.classList.remove('translate-y-10', 'opacity-0', 'pointer-events-none');
+            } else {
+                chatWidget.classList.add('translate-y-10', 'opacity-0', 'pointer-events-none');
+            }
+        }
+
+        function sendMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            const container = document.getElementById('chat-messages');
+
+            if (!message) return;
+
+            // 1. Add User Message
+            const userHTML = `
+                <div class="flex flex-col items-end max-w-[85%] self-end ml-auto animate-slide-up">
+                    <div class="chat-bubble-user p-3 text-sm font-medium">
+                        ${message}
+                    </div>
+                    <span class="text-[10px] text-gray-600 mt-1 mr-1">Just now</span>
+                </div>
+            `;
+            container.innerHTML += userHTML;
+            input.value = '';
+            container.scrollTop = container.scrollHeight;
+
+            // 2. Simulate Typing Delay
+            setTimeout(() => {
+                const typingId = 'typing-' + Date.now();
+                const typingHTML = `
+                    <div id="${typingId}" class="flex flex-col items-start max-w-[85%] animate-pulse">
+                        <div class="chat-bubble-admin p-3 text-sm text-gray-400">
+                            <i class="fa-solid fa-ellipsis"></i>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += typingHTML;
+                container.scrollTop = container.scrollHeight;
+
+                // 3. Add Admin Reply (Simple Bot Logic)
+                setTimeout(() => {
+                    document.getElementById(typingId).remove();
+                    let reply = "Thanks for reaching out! An agent will review your query shortly.";
+                    
+                    // Simple Keyword Matching
+                    const lowerMsg = message.toLowerCase();
+                    if(lowerMsg.includes("withdraw")) reply = "Withdrawals are processed automatically after the 30-day cycle completes.";
+                    if(lowerMsg.includes("slot")) reply = "Slots unlock every 3 days. Check the FAQ section for more details!";
+                    if(lowerMsg.includes("invest")) reply = "You can start investing by selecting a plan from the dashboard. The Cassava farm is a great start!";
+                    if(lowerMsg.includes("hello") || lowerMsg.includes("hi")) reply = "Hi there! Ready to grow your wealth?";
+
+                    const adminHTML = `
+                        <div class="flex flex-col items-start max-w-[85%] animate-slide-up">
+                            <div class="chat-bubble-admin p-3 text-sm">
+                                ${reply}
+                            </div>
+                            <span class="text-[10px] text-gray-600 mt-1 ml-1">Admin • Just now</span>
+                        </div>
+                    `;
+                    container.innerHTML += adminHTML;
+                    container.scrollTop = container.scrollHeight;
+                }, 1500);
+
+            }, 600);
+        }
+
+        // --- 2. Particle Background ---
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray;
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2;
+                this.speedX = Math.random() * 0.2 - 0.1;
+                this.speedY = Math.random() * 0.2 - 0.1;
+                this.color = Math.random() > 0.5 ? 'rgba(52, 211, 153, 0.3)' : 'rgba(255, 215, 0, 0.3)';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width || this.x < 0) this.speedX = -this.speedX;
+                if (this.y > canvas.height || this.y < 0) this.speedY = -this.speedY;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            for (let i = 0; i < 60; i++) particlesArray.push(new Particle());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        });
+
+        initParticles();
+        animateParticles();
+    </script>
+</body>
+</html>

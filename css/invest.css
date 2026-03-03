@@ -1,0 +1,743 @@
+/* =========================================
+   1. RESET & VARIABLES
+========================================= */
+:root {
+    /* Brand Colors */
+    --gold-primary: #FFD700;
+    --gold-secondary: #FDB931;
+    --gold-dark: #C59D00;
+    --neon-green: #39ff14;
+    --neon-green-dim: #2cb80d;
+    --danger-red: #ff4757;
+    
+    /* Backgrounds */
+    --bg-dark: #0a0a0a;
+    --bg-card: rgba(25, 25, 25, 0.95);
+    --bg-glass: rgba(30, 30, 30, 0.6);
+    --bg-nav: #000000;
+    
+    /* Text */
+    --text-main: #ffffff;
+    --text-muted: #a0a0a0;
+    
+    /* Effects */
+    --glow-gold: 0 0 20px rgba(255, 215, 0, 0.3);
+    --glow-green: 0 0 20px rgba(57, 255, 20, 0.3);
+    --border-radius: 16px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   2. BACKGROUND EFFECTS
+========================================= */
+.bg-glow-top {
+    position: fixed;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(57,255,20,0.08) 0%, rgba(0,0,0,0) 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.bg-glow-bottom {
+    position: fixed;
+    bottom: -100px;
+    right: -100px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.05) 0%, rgba(0,0,0,0) 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* =========================================
+   3. UTILITIES & GLASSMORPHISM
+========================================= */
+.glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--border-radius);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================================
+   4. HEADER
+========================================= */
+.main-header {
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10, 10, 10, 0.95);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.brand-logo .text-highlight {
+    background: linear-gradient(to right, var(--gold-primary), var(--gold-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.notification-bell {
+    position: relative;
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.notification-bell .dot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 8px;
+    height: 8px;
+    background: var(--neon-green);
+    border-radius: 50%;
+    box-shadow: 0 0 5px var(--neon-green);
+}
+
+.profile-toggle img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--gold-primary);
+    object-fit: cover;
+    cursor: pointer;
+}
+
+/* =========================================
+   5. DASHBOARD LAYOUT
+========================================= */
+.dashboard-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    padding-bottom: 100px; /* Space for bottom nav */
+}
+
+/* Balance Card */
+.balance-section {
+    margin-bottom: 30px;
+}
+
+.balance-card {
+    padding: 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    box-shadow: var(--glow-gold);
+}
+
+.balance-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.shield-icon {
+    color: var(--gold-primary);
+}
+
+.balance-display {
+    margin-bottom: 20px;
+}
+
+.balance-display .currency-symbol {
+    font-size: 1.5rem;
+    color: var(--gold-primary);
+    vertical-align: top;
+    margin-right: 5px;
+}
+
+.balance-display .amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(180deg, #ffffff 0%, #e0e0e0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.balance-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(57, 255, 20, 0.1);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: var(--neon-green);
+    border: 1px solid rgba(57, 255, 20, 0.2);
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    background: var(--neon-green);
+    border-radius: 50%;
+    box-shadow: 0 0 5px var(--neon-green);
+}
+
+/* =========================================
+   6. ACTION GRID (FORMS)
+========================================= */
+.action-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+@media (min-width: 768px) {
+    .action-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.action-card {
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.action-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-header-strip {
+    padding: 15px;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.gold-strip {
+    background: linear-gradient(90deg, #947C20 0%, #FFD700 50%, #947C20 100%);
+    color: #000;
+}
+
+.border-strip {
+    background: transparent;
+    border-bottom: 2px solid var(--gold-primary);
+    color: var(--gold-primary);
+}
+
+.card-body {
+    padding: 25px;
+}
+
+/* Form Elements */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+}
+
+.input-wrapper, .select-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: #000;
+    border: 1px solid #333;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.input-wrapper:focus-within, .select-wrapper:focus-within {
+    border-color: var(--gold-primary);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.1);
+}
+
+.input-wrapper .prefix {
+    padding-left: 15px;
+    color: var(--gold-primary);
+    font-weight: bold;
+}
+
+.input-wrapper .input-icon {
+    padding-left: 15px;
+    color: var(--text-muted);
+}
+
+.input-wrapper input, .select-wrapper select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #fff;
+    padding: 14px 15px;
+    font-size: 1rem;
+    outline: none;
+}
+
+/* Remove Arrows from select */
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+
+.dropdown-icon {
+    position: absolute;
+    right: 15px;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.helper-text {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.75rem;
+    color: #666;
+}
+
+/* Action Buttons */
+.action-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.neon-green-btn {
+    background: var(--neon-green);
+    color: #000;
+    box-shadow: 0 4px 15px rgba(57, 255, 20, 0.3);
+}
+
+.neon-green-btn:hover {
+    background: #2dd900;
+    box-shadow: 0 6px 20px rgba(57, 255, 20, 0.5);
+    transform: translateY(-2px);
+}
+
+.neon-gold-btn {
+    background: var(--gold-primary);
+    color: #000;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}
+
+.neon-gold-btn:hover {
+    background: #e6c200;
+    box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+    transform: translateY(-2px);
+}
+
+/* Bank Details Box (Admin Info) */
+.bank-details-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px dashed var(--text-muted);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    animation: fadeIn 0.5s ease;
+}
+
+.instruction {
+    font-size: 0.85rem;
+    color: var(--neon-green);
+    margin-bottom: 10px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.detail-row span {
+    color: var(--text-muted);
+}
+
+.detail-row strong {
+    color: #fff;
+    text-align: right;
+}
+
+.copy-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.copy-btn {
+    background: none;
+    border: none;
+    color: var(--gold-primary);
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+/* =========================================
+   7. TRANSACTION HISTORY
+========================================= */
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-title h3 {
+    color: var(--gold-primary);
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.view-all {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-decoration: none;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+.transaction-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.transaction-table th {
+    text-align: left;
+    padding: 15px;
+    background: rgba(255,255,255,0.02);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.transaction-table td {
+    padding: 15px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.empty-state td {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+}
+
+.no-data i {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    opacity: 0.5;
+}
+
+/* Status Classes for JS */
+.status-pending { color: #f1c40f; }
+.status-success { color: var(--neon-green); }
+.status-failed { color: var(--danger-red); }
+
+/* =========================================
+   8. MODALS (THE LOGIC UI)
+========================================= */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+    display: none !important;
+}
+
+.modal-content {
+    background: #1a1a1a;
+    border: 1px solid var(--gold-primary);
+    width: 100%;
+    max-width: 400px;
+    border-radius: 12px;
+    padding: 0;
+    box-shadow: 0 0 30px rgba(0,0,0,0.8);
+    position: relative;
+    animation: slideUp 0.3s ease-out;
+}
+
+.modal-header {
+    background: rgba(255, 215, 0, 0.1);
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    font-size: 1.1rem;
+    color: var(--gold-primary);
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.modal-body {
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.lock-icon-container {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 71, 87, 0.1);
+    color: var(--danger-red);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    margin: 0 auto 15px;
+    box-shadow: 0 0 15px rgba(255, 71, 87, 0.2);
+}
+
+.modal-body h3 {
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.modal-body p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* Progress Bar */
+.progress-container {
+    background: #000;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #333;
+}
+
+.progress-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 10px;
+    background: #333;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--neon-green);
+    box-shadow: 0 0 10px var(--neon-green);
+    transition: width 0.5s ease;
+}
+
+.referral-link-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.referral-link-box input {
+    width: 100%;
+    padding: 10px;
+    background: #000;
+    border: 1px solid #333;
+    color: var(--text-muted);
+    border-radius: 6px;
+    font-size: 0.8rem;
+}
+
+.copy-link-btn {
+    padding: 0 15px;
+    background: var(--gold-primary);
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Success Modal Specifics */
+.success-card {
+    text-align: center;
+    padding: 30px;
+    border-color: var(--neon-green);
+}
+
+.success-icon {
+    font-size: 3rem;
+    color: var(--neon-green);
+    margin-bottom: 15px;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.full-width {
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* =========================================
+   9. BOTTOM NAV (PRESERVED & STYLED)
+========================================= */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: #000000;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 900;
+    padding-bottom: 10px; /* Safe area for modern phones */
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.5);
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #666;
+    font-size: 0.75rem;
+    transition: color 0.3s ease;
+    width: 20%;
+}
+
+.nav-icon {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 4px;
+    fill: currentColor;
+    transition: transform 0.2s;
+}
+
+.nav-item.active {
+    color: var(--neon-green);
+}
+
+.nav-item.active .nav-icon {
+    transform: translateY(-3px);
+    filter: drop-shadow(0 0 5px var(--neon-green));
+}
+
+.nav-item:hover {
+    color: #fff;
+}
+
+/* =========================================
+   10. ANIMATIONS
+========================================= */
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); }
+    80% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

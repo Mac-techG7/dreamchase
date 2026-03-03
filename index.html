@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dream Chase | Dreams Take Root</title>
+    
+    <!-- Tailwind CSS for layout utility -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat for modern, premium feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800;900&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CORE STYLING & VARIABLES --- */
+        :root {
+            --morning-glow: radial-gradient(circle at 50% 0%, rgba(255, 230, 150, 0.6), rgba(255, 200, 100, 0.2), transparent 70%);
+            --gold-leaf-filter: brightness(1.3) sepia(1) saturate(5) hue-rotate(-10deg) drop-shadow(0 5px 5px rgba(0,0,0,0.3));
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden; /* Prevent scrolling */
+            background-color: #051a05;
+            height: 100vh;
+            width: 100vw;
+            perspective: 1000px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* --- 1. LAYERS (Z-INDEX MANAGEMENT) --- */
+        
+        /* A. BACKGROUND: The Morning Field */
+        .bg-layer {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            z-index: 1;
+            background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=2500&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center 60%;
+            filter: brightness(0.85) contrast(1.1) blur(1px); 
+            transform: translateZ(-100px) scale(1.1); 
+            transition: transform 0.1s ease-out;
+            will-change: transform;
+        }
+
+        /* B. SUNLIGHT / MORNING GLOW */
+        .sun-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            background: var(--morning-glow);
+            mix-blend-mode: screen;
+            pointer-events: none;
+            opacity: 0.9;
+            animation: pulseSun 10s infinite alternate;
+        }
+
+        @keyframes pulseSun {
+            0% { opacity: 0.8; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* C. FOREGROUND: The "3D Brown Bush" */
+        .bush-layer {
+            position: absolute;
+            bottom: -10%; 
+            left: -10%;
+            width: 120%;
+            height: 70vh; 
+            z-index: 15; 
+            background-image: url('https://png.pngtree.com/png-clipart/20230916/ourmid/pngtree-dried-flower-dried-bush-dry-grass-png-image_10118831.png'); 
+            background-size: cover;
+            background-position: center top;
+            background-repeat: no-repeat;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.7)) sepia(0.8) hue-rotate(-25deg) saturate(1.2) contrast(1.1);
+            transform-origin: bottom center;
+            transition: transform 0.05s linear; 
+            pointer-events: none;
+        }
+
+        /* D. FALLING LEAVES CONTAINER */
+        #leaf-container {
+            position: absolute;
+            inset: 0;
+            z-index: 12;
+            pointer-events: none;
+            overflow: hidden;
+            perspective: 600px;
+        }
+        
+        .leaf {
+            position: absolute;
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0;
+            filter: var(--gold-leaf-filter);
+            will-change: transform, opacity;
+        }
+
+        /* E. TEXT CONTENT */
+        .content-wrapper {
+            position: relative;
+            z-index: 20; 
+            text-align: center;
+            max-width: 90%;
+            width: 600px;
+            padding: 2.5rem 1rem;
+            background: transparent;
+            animation: floatUI 6s ease-in-out infinite;
+        }
+
+        @keyframes floatUI {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* TYPOGRAPHY - TITLE REDESIGN */
+        .main-title {
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 4px; /* Tightened slightly for impact */
+            line-height: 1.1;
+            font-weight: 900; /* Max boldness */
+            text-transform: uppercase;
+            
+            /* THE GOLD & NEON GREEN GRADIENT */
+            background: linear-gradient(
+                to right,
+                #FFD700 0%,    /* Rich Gold */
+                #4ade80 25%,   /* Neon Green */
+                #ffffff 50%,   /* White Shine Center */
+                #4ade80 75%,   /* Neon Green */
+                #FFD700 100%   /* Rich Gold */
+            );
+            background-size: 200% auto;
+            
+            /* Clip background to text */
+            -webkit-background-clip: text;
+            background-clip: text;
+            
+            /* Make text transparent so background shows */
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            
+            /* Animation */
+            animation: textShine 4s linear infinite;
+            
+            /* Drop shadow logic: 
+               Since the text is transparent, standard text-shadow puts shadow *inside* the letters sometimes.
+               Using filter: drop-shadow works better for the outline effect.
+            */
+            filter: drop-shadow(0 2px 0px rgba(0,0,0,0.5)) drop-shadow(0 5px 15px rgba(0,0,0,0.5));
+        }
+
+        @keyframes textShine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            letter-spacing: 1px;
+            color: #fcd34d; 
+            text-shadow: 0 2px 10px rgba(0,0,0,1); 
+        }
+
+        .description {
+            font-weight: 600; 
+            text-shadow: 0 2px 8px rgba(0,0,0,0.9);
+            line-height: 1.6;
+        }
+
+        /* BUTTONS */
+        .btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+            border: none;
+        }
+        
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::after {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        /* GOLDEN LOGIN BUTTON */
+        .btn-login {
+            background: linear-gradient(135deg, #facc15, #eab308, #b45309); 
+            color: #451a03; 
+            box-shadow: 0 0 20px rgba(234, 179, 8, 0.6);
+        }
+        
+        .btn-login:hover {
+            box-shadow: 0 0 35px rgba(250, 204, 21, 0.8);
+        }
+
+        /* NEON GREEN CREATE ACCOUNT BUTTON */
+        .btn-create {
+            background: linear-gradient(135deg, #a3e635, #4ade80, #22c55e);
+            color: #064e3b; 
+            box-shadow: 0 0 20px rgba(74, 222, 128, 0.6);
+        }
+
+        .btn-create:hover {
+            box-shadow: 0 0 35px rgba(74, 222, 128, 0.8);
+        }
+
+        /* VIGNETTE */
+        .vignette {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 30%, rgba(0,20,10,0.3) 70%, rgba(0,0,0,0.8) 100%);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .bush-layer {
+                height: 50vh; 
+                bottom: -5%;
+            }
+            .content-wrapper {
+                margin-top: -15vh; 
+            }
+            .main-title {
+                letter-spacing: 2px;
+                font-size: 3rem; /* Adjusted for mobile fitting */
+            }
+        }
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <!-- 1. Background Layer -->
+    <div class="bg-layer" id="bg-layer"></div>
+
+    <!-- 2. Lighting & Vignette -->
+    <div class="sun-layer"></div>
+    <div class="vignette"></div>
+
+    <!-- 3. Falling Leaves System -->
+    <div id="leaf-container"></div>
+
+    <!-- 4. Main Content UI -->
+    <div class="content-wrapper flex flex-col items-center gap-5">
+        <div class="text-5xl animate-bounce mb-1 drop-shadow-xl filter brightness-125">🍂</div>
+        
+        <!-- Updated Title Structure -->
+        <h1 class="main-title mb-0 tracking-widest text-4xl md:text-6xl">
+            DreamChase
+        </h1>
+        
+        <p class="subtitle text-lg md:text-2xl mb-3">
+            Dreams Take Root
+        </p>
+        
+        <div class="w-24 h-1 bg-gradient-to-r from-transparent via-yellow-400 to-transparent mb-4 shadow-lg"></div>
+
+        <p class="description text-white text-sm md:text-base max-w-md mx-auto leading-relaxed mb-8">
+            Invest in agriculture, grow wealth, and nurture nature. <br>
+            <span class="text-xs text-yellow-300 uppercase tracking-widest mt-3 block font-bold opacity-90 shadow-black drop-shadow-md">
+                Golden Harvest Edition
+            </span>
+        </p>
+
+        <div class="flex flex-col gap-4 w-full max-w-xs z-30">
+            <!-- Golden Login -->
+            <a href="login.html" class="btn btn-login w-full py-4 rounded-full font-bold text-sm md:text-base cursor-pointer text-center no-underline" role="button">
+                Login
+            </a>
+            <!-- Neon Green Create Account -->
+            <a href="signup.html" class="btn btn-create w-full py-4 rounded-full font-bold text-sm md:text-base cursor-pointer text-center no-underline" role="button">
+                Create Account
+            </a>
+        </div>
+    </div>
+
+    <!-- 5. Foreground 3D Bush -->
+    <div class="bush-layer" id="bush-layer"></div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 1. PARALLAX EFFECT ---
+            const bgLayer = document.getElementById('bg-layer');
+            const bushLayer = document.getElementById('bush-layer');
+            
+            document.addEventListener('mousemove', (e) => {
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+
+                const bgX = (0.5 - x) * 20; 
+                const bgY = (0.5 - y) * 20;
+
+                const bushX = (0.5 - x) * 60;
+                const bushY = (0.5 - y) * 30;
+                const rotateY = (0.5 - x) * 4;
+
+                requestAnimationFrame(() => {
+                    bgLayer.style.transform = `translate3d(${bgX}px, ${bgY}px, -100px) scale(1.1)`;
+                    bushLayer.style.transform = `translate3d(${bushX}px, ${bushY}px, 0) rotateY(${rotateY}deg)`;
+                });
+            });
+
+            if(window.DeviceOrientationEvent) {
+                window.addEventListener('deviceorientation', (event) => {
+                    if (!event.gamma) return;
+                    const tiltX = Math.min(Math.max(event.gamma, -45), 45);
+                    const tiltY = Math.min(Math.max(event.beta, -45), 45);
+                    
+                    const bgX = tiltX * 0.5;
+                    const bgY = tiltY * 0.5;
+                    const bushX = tiltX * 1.5;
+                    const bushY = tiltY * 0.5;
+
+                    requestAnimationFrame(() => {
+                        bgLayer.style.transform = `translate3d(${bgX}px, ${bgY}px, -100px) scale(1.1)`;
+                        bushLayer.style.transform = `translate3d(${bushX}px, ${bushY}px, 0)`;
+                    });
+                });
+            }
+
+
+            // --- 2. ADVANCED LEAF SYSTEM ---
+            const leafContainer = document.getElementById('leaf-container');
+            const leafImage = "https://pngimg.com/uploads/autumn_leaves/autumn_leaves_PNG3607.png";
+            const MAX_LEAVES = 25; 
+            let activeLeaves = 0;
+            
+            function createLeaf() {
+                if (activeLeaves >= MAX_LEAVES) return;
+
+                const leaf = document.createElement('div');
+                leaf.classList.add('leaf');
+                activeLeaves++;
+                
+                const size = Math.random() * 25 + 20; 
+                const startLeft = Math.random() * 100; 
+                const duration = Math.random() * 15000 + 10000; 
+                
+                leaf.style.width = `${size}px`;
+                leaf.style.height = `${size}px`;
+                leaf.style.left = `${startLeft}%`;
+                leaf.style.top = `-10%`; 
+                leaf.style.backgroundImage = `url('${leafImage}')`;
+                
+                const keyframes = [];
+                const steps = 20;
+                const swayFrequency = Math.random() * 2 + 1; 
+                const swayAmplitude = Math.random() * 150 + 50; 
+                const windPush = (Math.random() - 0.5) * 200; 
+                const startRotation = Math.random() * 360;
+                const rotateSpeed = (Math.random() - 0.5) * 720; 
+
+                for (let i = 0; i <= steps; i++) {
+                    const progress = i / steps; 
+                    const yPos = -10 + (120 * progress);
+                    const xOffset = (Math.sin(progress * Math.PI * swayFrequency) * swayAmplitude) + (windPush * progress);
+                    const rotZ = startRotation + (rotateSpeed * progress);
+                    const rotX = Math.sin(progress * Math.PI * 2) * 45; 
+                    const rotY = Math.cos(progress * Math.PI * 2) * 45; 
+                    const opacity = progress < 0.1 ? progress * 10 : (progress > 0.9 ? (1 - progress) * 10 : 1);
+                    const scale = 1 + (Math.sin(progress * Math.PI * 4) * 0.1); 
+
+                    keyframes.push({
+                        transform: `translate3d(${xOffset}px, ${yPos}vh, 0) rotate3d(1, 1, 1, ${rotZ}deg) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${scale})`,
+                        opacity: opacity
+                    });
+                }
+
+                const animation = leaf.animate(keyframes, {
+                    duration: duration,
+                    easing: 'linear', 
+                    fill: 'forwards'
+                });
+
+                animation.onfinish = () => {
+                    leaf.remove();
+                    activeLeaves--;
+                };
+
+                leafContainer.appendChild(leaf);
+            }
+
+            for(let i = 0; i < 15; i++) {
+                setTimeout(createLeaf, i * 200);
+            }
+            
+            setInterval(() => {
+                if (activeLeaves < MAX_LEAVES) {
+                    createLeaf();
+                }
+            }, 800);
+        });
+    </script>
+</body>
+</html>

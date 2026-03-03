@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login | Nova</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/signup.css">
+</head>
+
+<body>
+
+  <main class="signup-container">
+    <section class="signup-card">
+      <div class="logo-icon">🌿</div>
+      <h1>Welcome Back</h1>
+      <p class="subtitle">Login securely — continue your financial journey</p>
+
+      <button id="googleBtn" class="google-btn">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" style="width:20px;height:20px;">
+        Continue with Google
+      </button>
+
+      <div class="divider"><span>or Login with Email</span></div>
+
+      <form id="loginForm" novalidate>
+
+        <div class="input-group">
+          <label for="loginContact">Email Address</label>
+          <div class="input-wrapper">
+            <input id="loginContact" type="email" placeholder="name@example.com" required>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="loginPassword">Password</label>
+          <div class="input-wrapper">
+            <input id="loginPassword" type="password" placeholder="Enter password" required>
+            <i class="fa-solid fa-eye-slash toggle-password" id="toggleLoginPassword"></i>
+          </div>
+        </div>
+
+        <div id="loginAlert" class="form-alert" style="display: none;"></div>
+
+        <button id="loginBtn" type="submit" class="submit-btn">Login</button>
+
+        <p class="small">
+          Forgot password? <a href="forgot_password.html">Recover</a>
+        </p>
+      </form>
+
+      <p class="footer-text">
+        Don’t have an account? <a href="signup.html">Create Account</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/login.js"></script>
+
+</body>
+</html>
